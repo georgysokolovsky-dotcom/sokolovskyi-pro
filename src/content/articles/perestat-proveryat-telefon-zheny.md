@@ -6,12 +6,12 @@ topic: "revnost"
 search_intent: "informational"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["revnost-i-podozreniya-chto-delat","razgovor-s-zhenoy-posle-izmeny","vosstanovit-doverie-posle-izmeny"]
 cta:
   type: "webinar"
-  label: "Записаться на бесплатный вебинар"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0014"
 category: "Ревность и контроль"
@@ -75,6 +75,6 @@ unresolvedFields:
 
 ## Следующий шаг
 
-Если весь день подчинён ожиданию новых сведений о жене, перейди к бесплатному вебинару. Сосредоточься на собственных границах и действиях, которые можешь выполнить без доступа к чужому устройству.
+Если весь день подчинён ожиданию новых сведений о жене, посмотри бесплатную запись вебинара. Я разбираю страх потерять отношения и зависимость своих поступков от реакции женщины. В заключительной части предлагаю практику для самостоятельной работы.
 
 Эта статья не заменяет медицинскую, юридическую или экстренную помощь.

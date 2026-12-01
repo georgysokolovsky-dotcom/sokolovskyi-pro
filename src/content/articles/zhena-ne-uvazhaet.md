@@ -7,12 +7,12 @@ pillar: "krizis-v-otnosheniyah"
 search_intent: "devaluation disrespect and boundary violations"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["zhena-ohladela-chto-delat", "propal-seks-v-otnosheniyah"]
 cta:
   type: "webinar"
-  label: "Определить свои границы"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0020"
 category: "Кризис в отношениях"
@@ -83,4 +83,4 @@ unresolvedFields: [datePublished, sources]
 
 ## Следующий шаг
 
-На вебинаре можно разобрать привычку постоянно доказывать свою ценность, определить границы и увидеть повторяющиеся способы общения. Он не обещает заставить жену уважать тебя или сохранить брак.
+Если ты постоянно доказываешь свою ценность и соглашаешься, чтобы избежать ссоры, посмотри бесплатную запись вебинара. Я разбираю привычку заслуживать одобрение женщины и провожу практику, чтобы ты мог связать этот разбор со своей ситуацией.

@@ -45,7 +45,7 @@ const jsonLd = [
           {summary.map((item) => <a href={`#${item.id}`}>{item.label}</a>)}
         </div>}
         <div class="article-prose"><Content /></div>
-        <ArticleCta articleId={entry.data.article_id ?? slug} topic={topicId} searchIntent={searchIntent} placement="article_end">{entry.data.cta.label}</ArticleCta>
+        <ArticleCta articleId={entry.data.article_id ?? slug} topic={topicId} searchIntent={searchIntent} type={entry.data.cta.type} placement="article_end">{entry.data.cta.label}</ArticleCta>
         <AuthorBio author={authorRecord} />
       </article>
       {showGeneratedSummary && summary.length > 0 && <aside class="article-aside">

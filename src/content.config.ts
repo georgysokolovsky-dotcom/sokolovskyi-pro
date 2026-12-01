@@ -11,7 +11,7 @@ const sourceSchema = z.object({
 });
 
 const ctaSchema = z.object({
-  type: z.literal('webinar'),
+  type: z.enum(['webinar', 'free_review']),
   label: z.string().min(1),
 });
 

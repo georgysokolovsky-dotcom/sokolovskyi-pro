@@ -7,12 +7,12 @@ pillar: "krizis-v-otnosheniyah"
 search_intent: "sexual distance and repeated refusals"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: [{id: "nhs-libido", title: "Low sex drive — NHS", url: "https://www.nhs.uk/symptoms/loss-of-libido/", status: "verified"}, {id: "nhs-pain", title: "Understanding difficulties with vaginal penetration — NHS", url: "https://www.sextherapylondon.nhs.uk/sexual-difficulties/difficulties-vaginal-penetration/understanding-difficulties-vaginal-penetration", status: "verified"}]
 relatedArticles: ["zhena-ohladela-chto-delat", "zhena-ne-uvazhaet"]
 cta:
   type: "webinar"
-  label: "Определить свои границы"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0019"
 category: "Кризис в отношениях"
@@ -87,4 +87,4 @@ unresolvedFields: [datePublished]
 
 ## Следующий шаг
 
-На вебинаре можно разобрать, как перестать измерять свою ценность сексуальной реакцией женщины, заметить повторяющиеся способы общения и вернуть личные границы. Вебинар не обещает вернуть секс и не заменяет помощь врача.
+Если её отказ стал для тебя оценкой собственной ценности, посмотри бесплатную запись вебинара о кризисе в отношениях. Я разбираю попытки заслужить внимание женщины и предлагаю практику. Вопросы здоровья и сексуального самочувствия обсуждай с профильным специалистом.

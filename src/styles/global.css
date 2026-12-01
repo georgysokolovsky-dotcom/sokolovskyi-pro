@@ -54,6 +54,22 @@
   color: var(--accent-on-dark);
 }
 
+.webinar-band__inner {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.webinar-band__copy > p:not(.section-label) {
+  max-width: 640px;
+  margin: 18px 0 0;
+  color: rgba(247, 245, 239, .82);
+  line-height: 1.6;
+}
+
+.webinar-steps > .button {
+  margin-top: 24px;
+}
+
 .breadcrumbs ol {
   display: flex;
   flex-wrap: wrap;

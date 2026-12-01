@@ -6,12 +6,12 @@ topic: "vozvrashchenie"
 search_intent: "decision support"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["zhena-ushla-i-hochet-vernutsya","vosstanovit-otnosheniya-posle-razryva","vosstanovit-doverie-posle-izmeny"]
 cta:
   type: "webinar"
-  label: "Записаться на бесплатный вебинар"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0011"
 category: "Возвращение женщины"
@@ -71,3 +71,7 @@ unresolvedFields:
 Если есть угрозы, преследование, агрессия или ты не можешь остановиться после отказа, отойди от ситуации и обратись к близкому человеку и профильной помощи.
 
 Эта статья не заменяет медицинскую, юридическую или экстренную помощь.
+
+## Следующий шаг
+
+Если решение о возвращении держится на страхе потерять жену, посмотри бесплатную запись вебинара. Я рассказываю о своём кризисе в браке и разбираю привычку заслуживать внимание. Во время просмотра обрати внимание на свои причины соглашаться, уговаривать и ждать её одобрения.

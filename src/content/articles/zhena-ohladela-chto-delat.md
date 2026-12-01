@@ -7,12 +7,12 @@ pillar: "krizis-v-otnosheniyah"
 search_intent: "emotional distance and reduced interest"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["propal-seks-v-otnosheniyah", "zhena-ne-uvazhaet"]
 cta:
   type: "webinar"
-  label: "Определить свои границы"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0018"
 category: "Кризис в отношениях"
@@ -83,4 +83,4 @@ unresolvedFields: [datePublished, sources]
 
 ## Следующий шаг
 
-Если ты всё время ждёшь от жены подтверждения своей ценности, полезно разобраться в собственных границах и повторных уговорах. На вебинаре можно начать этот разбор и выбрать собственные действия. Это не обещание вернуть её интерес или сохранить отношения.
+Если ты всё время ждёшь от жены подтверждения своей ценности, посмотри бесплатную запись вебинара. Я разбираю подарки, уговоры и постоянные уступки, за которыми стоит страх потерять отношения. В конце записи предлагаю практику для самостоятельной работы.

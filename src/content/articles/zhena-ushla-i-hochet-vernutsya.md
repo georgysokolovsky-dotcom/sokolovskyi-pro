@@ -6,12 +6,12 @@ topic: "vozvrashchenie"
 search_intent: "decision support"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["stoit-li-vozvrashchat-zhenu","vosstanovit-otnosheniya-posle-razryva","razgovor-s-zhenoy-posle-izmeny"]
 cta:
   type: "webinar"
-  label: "Записаться на бесплатный вебинар"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0012"
 category: "Возвращение женщины"
@@ -71,3 +71,7 @@ unresolvedFields:
 При угрозах, насилии, преследовании или страхе за безопасность сначала обратись к профильной и экстренной помощи. Никакое возвращение не стоит того, чтобы игнорировать опасность.
 
 Эта статья не заменяет медицинскую, юридическую или экстренную помощь.
+
+## Следующий шаг
+
+Перед решением о возвращении полезно заметить, как страх снова потерять жену влияет на твои поступки. В бесплатной записи вебинара я разбираю постоянные уступки и попытки заслужить внимание, рассказываю о своём кризисе в браке и предлагаю практику.

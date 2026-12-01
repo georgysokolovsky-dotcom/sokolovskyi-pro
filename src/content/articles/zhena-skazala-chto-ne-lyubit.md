@@ -7,12 +7,12 @@ pillar: "zhena-hochet-uyti"
 search_intent: "wife says she no longer loves him"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["zhena-hochet-razvoda-chto-delat","stoit-li-vozvrashchat-zhenu","vosstanovit-otnosheniya-posle-razryva"]
 cta:
   type: "webinar"
-  label: "Определить свои границы"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0017"
 category: "Жена хочет уйти"
@@ -103,6 +103,6 @@ unresolvedFields:
 <a id="next"></a>
 ## Следующий шаг
 
-После фразы «я тебя не люблю» можно начать постоянно ждать её следующего сообщения. На вебинаре разбирается, как перестать строить свои действия вокруг её выбора и определить собственные границы и действия. Вебинар не обещает вернуть чувства или гарантировать сохранение брака.
+После фразы «я тебя не люблю» легко начать жить в ожидании её следующего сообщения. В бесплатной записи вебинара я разбираю попытки заслужить внимание женщины, рассказываю о своём кризисе в браке и предлагаю практику. Посмотри, какие реакции из этого разбора ты узнаешь у себя.
 
 Эта статья не заменяет медицинскую или экстренную помощь.

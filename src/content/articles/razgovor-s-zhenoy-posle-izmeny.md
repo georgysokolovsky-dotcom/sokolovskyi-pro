@@ -7,12 +7,12 @@ pillar: "izmena"
 search_intent: "informational"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["kak-perezhit-izmenu-zheny","pauza-posle-izmeny","chto-delat-v-pervye-dni-posle-izmeny"]
 cta:
-  type: "webinar"
-  label: "Записаться на бесплатный вебинар"
+  type: "free_review"
+  label: "На бесплатный разбор с помощником"
 status: "published"
 article_id: "article_0003"
 category: "Измена жены"
@@ -83,6 +83,6 @@ unresolvedFields:
 
 ## Следующий шаг
 
-Если разговор снова превращается в попытку заслужить возвращение жены, перейди к бесплатному вебинару и верни внимание к собственным решениям и границам.
+Если разговор снова превращается в попытку заслужить возвращение жены, оставь заявку на бесплатный разбор с моим помощником. Обсуди с ним, какое общение тебе сейчас необходимо для организации отдельной жизни.
 
 Эта статья не заменяет медицинскую, юридическую или экстренную помощь.
