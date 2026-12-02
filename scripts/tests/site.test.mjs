@@ -108,6 +108,21 @@ test('withdrawal blocks subsequent events and disables GA', () => {
   assert.equal(f.events('webinar_click').length, 0);
   assert.equal(f.win[`ga-disable-${analytics.measurementId}`], true);
 });
+test('assistant review clicks are distinct from webinar clicks and require consent', () => {
+  const f = fixture();
+  const link = { dataset: { funnelCta: 'free_review', articleId: 'article_0001', topic: 'izmena', placement: 'article_end' } };
+  f.controller.cta(link);
+  assert.equal(f.events('free_review_click').length, 0);
+  f.controller.choose('granted');
+  f.controller.cta(link);
+  assert.equal(f.events('free_review_click').length, 1);
+  assert.equal(f.events('webinar_click').length, 0);
+  assert.equal(f.events('free_review_click')[0][2].article_id, 'article_0001');
+  assert.equal(f.events('free_review_click')[0][2].utm_source, 'telegram');
+  f.controller.choose('denied');
+  f.controller.cta(link);
+  assert.equal(f.events('free_review_click').length, 1);
+});
 test('expired, future and corrupt consent remain off', () => {
   const f = fixture({ saved: { choice: 'granted', savedAt: 0 } }); f.controller.start(); assert.equal(f.scripts.length, 0);
   assert.equal(readConsent({ getItem: () => '{broken', removeItem() {} }), null);

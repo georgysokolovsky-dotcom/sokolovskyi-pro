@@ -95,7 +95,8 @@ export function createAnalyticsController(win, doc, { measurementId = analytics.
     cta(link) {
       if (!canSend()) return;
       const data = link.dataset;
-      gtag('event', 'webinar_click', {
+      const eventName = data.funnelCta === 'free_review' ? 'free_review_click' : 'webinar_click';
+      gtag('event', eventName, {
         ...eventParams(),
         article_id: safeToken(data.articleId) || undefined,
         topic: safeToken(data.topic) || undefined,
@@ -128,7 +129,7 @@ export function initSiteClient(win = window, doc = document) {
       else if (controller.choose(button.dataset.consentChoice)) hide();
       return;
     }
-    const link = event.target.closest('a[data-webinar-cta]');
+    const link = event.target.closest('a[data-funnel-cta]');
     if (link) controller.cta(link);
   });
   return controller;

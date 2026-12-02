@@ -6,12 +6,12 @@ topic: "vozvrashchenie"
 search_intent: "decision support"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["stoit-li-vozvrashchat-zhenu","zhena-ushla-i-hochet-vernutsya","vosstanovit-doverie-posle-izmeny"]
 cta:
   type: "webinar"
-  label: "Записаться на бесплатный вебинар"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0013"
 category: "Возвращение женщины"
@@ -72,3 +72,7 @@ unresolvedFields:
 Если есть насилие, угрозы, преследование или ты боишься потерять контроль, сначала обращайся к профильной и экстренной помощи. Медицинские и юридические вопросы решай с соответствующими специалистами.
 
 Эта статья не заменяет медицинскую, юридическую или экстренную помощь.
+
+## Следующий шаг
+
+Если ты стараешься вернуть отношения подарками и постоянными уступками, посмотри бесплатную запись вебинара. Я разбираю эти попытки, рассказываю о своём кризисе в браке и предлагаю практику. Сопоставь этот разбор со своими действиями после расставания.

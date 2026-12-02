@@ -7,12 +7,12 @@ pillar: "zhena-hochet-uyti"
 search_intent: "wife explicitly asks for divorce"
 author: "georgiy-sokolovsky"
 datePublished: null
-dateModified: "2026-10-27"
+dateModified: "2026-12-01"
 sources: []
 relatedArticles: ["zhena-skazala-chto-ne-lyubit","kak-perezhit-razvod","sohranit-kontakt-s-detmi-posle-razvoda"]
 cta:
   type: "webinar"
-  label: "Определить свои границы"
+  label: "Смотреть запись бесплатно"
 status: "published"
 article_id: "article_0016"
 category: "Жена хочет уйти"
@@ -107,6 +107,6 @@ unresolvedFields:
 <a id="next"></a>
 ## Следующий шаг
 
-После слов о разводе можно начать подчинять все действия попытке добиться её возвращения. На вебинаре разбирается, как определить собственные границы и действия. Это не обещание остановить развод или вернуть жену.
+После слов о разводе легко подчинить все действия попытке добиться её возвращения. В бесплатной записи вебинара я рассказываю, что происходило со мной, когда жена ушла с дочерью, и разбираю привычку заслуживать внимание. В заключительной части провожу практику, которую можно выполнить во время просмотра.
 
 Эта статья не заменяет медицинскую, юридическую или экстренную помощь.

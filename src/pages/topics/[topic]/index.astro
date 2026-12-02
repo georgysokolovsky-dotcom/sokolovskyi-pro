@@ -4,7 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import ArticleCta from '../../../components/ArticleCta.astro';
+import WebinarBand from '../../../components/WebinarBand.astro';
 import KrizisPillar from '../../../components/KrizisPillar.astro';
 import IzmenaPillar from '../../../components/IzmenaPillar.astro';
 import ZhenaHochetUyitiPillar from '../../../components/ZhenaHochetUyitiPillar.astro';
@@ -62,7 +62,7 @@ const title = topic.seoTitle ?? `${topic.label} — PRO Мужчин`;
         <div><h2>Раздел будет пополняться после проверки материалов</h2><p>Обезличенные случаи публикуются отдельно после ручной проверки конфиденциальности и разрешения на использование.</p></div>
       </div>
     </section>
-    <section class="webinar-band"><div class="shell webinar-band__inner"><div class="play-mark" aria-hidden="true"><span>▷</span></div><div class="webinar-band__copy"><p class="section-label">Бесплатный вебинар</p><h2>3 шага как стать мужчиной, с которым считаются, ценят и боятся потерять</h2></div><ArticleCta placement="footer" articleId={`topic_${topic.id}`} topic={topic.id}>Посмотреть вебинар</ArticleCta></div></section>
+    <WebinarBand articleId={`topic_${topic.id}`} topic={topic.id} />
     </>}
   </main>
   <Footer />

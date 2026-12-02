@@ -16,14 +16,18 @@ for (const file of (await readdir(join(root, 'src/content/articles'))).filter((f
   const body = source.slice(match[0].length);
   const html = await readFile(join(root, 'dist/articles', data.slug, 'index.html'), 'utf8').catch(() => '');
   if (!html) { errors.push(`${file}: missing built published article`); continue; }
-  const ctas = [...html.matchAll(/<a\b[^>]*data-webinar-cta[^>]*>/g)].map((match) => match[0]);
+  const ctas = [...html.matchAll(/<a\b[^>]*data-funnel-cta[^>]*>/g)].map((match) => match[0]);
   const placements = ctas.map((tag) => attribute(tag, 'data-placement'));
   for (const tag of ctas) {
     const id = data.article_id ?? data.slug;
     if (attribute(tag, 'data-article-id') !== id || attribute(tag, 'data-topic') !== data.topic) errors.push(`${file}: wrong article context in CTA`);
     const href = new URL(attribute(tag, 'href').replaceAll('&amp;', '&'), 'https://sokolovskyi.pro');
     if (href.searchParams.get('article_id') !== id || href.searchParams.get('page_id') !== data.slug || href.searchParams.get('page_type') !== 'article') errors.push(`${file}: wrong URL context in CTA`);
+    const expectedDestination = data.topic === 'izmena' ? 'free_review' : 'webinar';
+    const expectedRoute = expectedDestination === 'free_review' ? '/go/free-review' : '/go/webinar';
+    if (href.pathname !== expectedRoute || attribute(tag, 'data-funnel-cta') !== expectedDestination) errors.push(`${file}: wrong funnel destination for article topic`);
   }
+  if (data.topic === 'izmena' && !html.includes('На бесплатный разбор с помощником')) errors.push(`${file}: assistant review is not clearly labelled`);
   if (placements.filter((value) => value === 'article_end').length !== 1 || !placements.includes('header') || !placements.includes('header_mobile')) errors.push(`${file}: missing or duplicate CTA placement`);
   if (ctas.length !== 3) errors.push(`${file}: expected two menu variants and one article-end CTA, got ${ctas.length}`);
   if (!html.includes(`${readingMinutes(body)} мин чтения`)) errors.push(`${file}: reading time differs from body`);
