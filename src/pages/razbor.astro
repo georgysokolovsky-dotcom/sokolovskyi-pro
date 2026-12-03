@@ -7,29 +7,38 @@ import { absoluteUrl } from '../lib/site-routes.js';
 import { webinarHref } from '../lib/attribution.js';
 
 const title = 'Личный разбор отношений с Георгием Соколовским | PRO Мужчин';
-const description = 'Личный онлайн-разбор для мужчин, которые хотят сохранить семью, но не понимают, как действовать в кризисе отношений. Сессия с Георгием Соколовским за 20 €.';
+const description = 'Жена охладела, отдалилась или заговорила о разводе. Разберём причины кризиса и составим план дальнейших действий на личной встрече с Георгием Соколовским. 60 минут в Zoom, 20 €.';
 const cta = (placement) => webinarHref(site.reviewRoute, {
   page_id: 'razbor', page_type: 'site', topic: 'overview', placement,
 }, { utm_source: 'direct', utm_medium: 'none', utm_campaign: 'mens_personal_review' });
 
 const situations = [
-  ['«Я больше тебя не люблю»', 'Ещё недавно вы обсуждали общие планы. Теперь жена говорит, что устала, и не хочет обсуждать будущее.'],
-  ['«Я же для семьи всё делал»', 'Ты работал, обеспечивал семью, помогал дома. А в разговоре о разводе слышишь претензии за все годы брака.'],
-  ['«Я готов всё исправить»', 'Ты уже извинялся, обещал измениться, предлагал начать сначала. Но она просит оставить её в покое.'],
-  ['«Мы живём как чужие»', 'Разговоры только о детях, покупках и бытовых делах. Объятия и близость почти исчезли.'],
-  ['«Я не хочу видеть детей только по выходным»', 'Тяжело представить, что после расставания придётся перестраивать привычную семейную жизнь.'],
-  ['«Я не понимаю, что ещё делать»', 'Любая попытка поговорить заканчивается ссорой, молчанием или новым разговором о разводе.'],
+  ['«Я же для семьи всё делал»', 'Работал, обеспечивал семью, помогал по дому. А теперь слышу, что она никогда не была со мной счастлива. Не понимаю, как можно перечеркнуть столько лет нашей жизни.'],
+  ['«Она говорит, что больше ничего ко мне не чувствует»', 'Я помню, как мы познакомились, как строили планы, как родились дети. Сейчас мы можем целый вечер провести дома и даже не прикоснуться друг к другу.'],
+  ['«Я уже не знаю, как с ней разговаривать»', 'Молчу, она говорит, что мне всё равно. Пытаюсь объяснить, что я чувствую, начинается скандал. После разговора опять прокручиваю в голове каждое слово.'],
+  ['«Я готов всё исправить, лишь бы она осталась»', 'Я извинялся, обещал измениться, стал больше помогать. Но чем больше стараюсь, тем сильнее она отдаляется.'],
+  ['«Я не хочу видеть детей только по выходным»', 'Хочу каждый день видеть, как растут мои дети, укладывать их спать, отвозить в школу. Тяжело представить, что после развода всё это изменится.'],
+  ['«Мы живём как чужие»', 'Обсуждаем покупки, счета и детей. Спим рядом, но я уже давно не чувствую, что нужен ей как мужчина.'],
+  ['«Я всё время жду её сообщения»', 'На работе нужно решать задачи, а я снова смотрю в телефон и вспоминаю вчерашний разговор. От одного её ответа зависит моё настроение на весь день.'],
+  ['«Мне тяжело представить её с другим»', 'Я собирался прожить с ней всю жизнь. Сейчас даже мысль о том, что у неё могут быть другие отношения, не даёт спокойно думать о будущем.'],
 ];
 const results = [
-  ['Разобраться, что произошло', 'Разберём историю отношений, когда началось отдаление и какие события, реакции и привычки могли к этому привести.'],
-  ['Понять, какие действия ухудшают ситуацию', 'Посмотрим, что происходит, когда ты уговариваешь, оправдываешься, споришь или пытаешься вернуть близость уступками.'],
-  ['Определить реальные возможности', 'Отделим то, на что ты можешь влиять, от решений, которые остаются за женой. Разберём, есть ли основания работать над восстановлением отношений.'],
-  ['Выбрать ближайшие шаги', 'Обсудим, как вести следующий разговор, что стоит прекратить делать и какие изменения помогут тебе действовать спокойно и с уважением к себе.'],
+  ['Поймёшь, с чего начался кризис', 'Восстановим последовательность событий: когда отношения изменились, какие конфликты повторяются и что ты уже пробовал. Отделим известные факты от догадок о её намерениях.'],
+  ['Разберёшь, почему твои попытки не дают результата', 'Посмотрим, что происходит, когда ты уговариваешь, оправдываешься, обещаешь измениться или стараешься заслужить расположение уступками. Определим, какие действия стоит прекратить.'],
+  ['Оценишь возможность сохранить семью', 'Разберём, осталась ли возможность для диалога, что зависит от тебя и что зависит от решения супруги. Если она не готова к восстановлению отношений, обсудим, как действовать с учётом этого.'],
+  ['Уйдёшь с планом ближайших действий', 'Определим, как подготовиться к следующему разговору, чего пока не делать и какие конкретные шаги предпринять в ближайшие дни, чтобы действовать спокойно и сохранить уважение к себе.'],
+];
+const desires = [
+  ['Разговаривать спокойно', 'Обсуждать отношения и будущее семьи без очередного скандала и бесконечных оправданий.'],
+  ['Вновь чувствовать близость', 'Понять, осталось ли между вами желание быть вместе, и что может помочь восстановить контакт.'],
+  ['Оставаться отцом каждый день', 'Сохранить контакт с детьми и принимать решения о семье, не вовлекая их в конфликт взрослых.'],
+  ['Вернуть уверенность в своих решениях', 'Перестать менять планы после каждого холодного сообщения и снова спокойно заниматься работой и собственной жизнью.'],
 ];
 const faqs = [
-  ['Личную сессию проводит Георгий', 'Да. Предварительный бесплатный созвон проводит мой помощник. Личный платный разбор провожу я.'],
-  ['Жена может не участвовать', 'На индивидуальный разбор ты приходишь один. Мы работаем с твоей ситуацией, твоими решениями и действиями.'],
+  ['Личную сессию провожу я', 'Предварительный бесплатный созвон проводит мой помощник. На личной сессии в Zoom мы встречаемся один на один, 60 минут. Стоимость 20 €.'],
+  ['Жена может не участвовать', 'На индивидуальный разбор ты приходишь один. Мы работаем с твоей ситуацией, твоими решениями и действиями. Даже если сейчас она не хочет разговаривать об отношениях, для первой встречи её присутствие не нужно.'],
   ['Вебинар смотреть необязательно', 'Это самостоятельный способ начать работу со мной. Не нужно предварительно смотреть запись или покупать программу.'],
+  ['Заявка не требует оплаты', 'Сначала оставь имя и телефон в форме бесплатного предварительного разговора с помощником. Он согласует формат и время личного разбора. Оплату 20 € за личную встречу обсуждаем отдельно.'],
   ['Разбор подходит и до официального развода, и после расставания', 'Мы оценим обстоятельства, реальные возможности диалога и то, что находится в твоей власти.'],
   ['Решение о дальнейшей работе принимаешь ты', 'Сессия стоит 20 €. Если в твоей ситуации полезна более длительная работа, я могу предложить программу отдельно. Участие в ней необязательно.'],
   ['Исход отношений нельзя гарантировать заранее', 'На встрече мы разбираем твою ситуацию и определяем дальнейшие действия. Решение о продолжении отношений зависит от обоих супругов.'],
@@ -48,30 +57,30 @@ const faqs = [
         <div class="review-shell review-hero-grid">
           <div class="review-hero-copy">
             <p class="review-kicker">Индивидуальный разбор отношений для мужчин</p>
-            <h1>Жена хочет развода, а ты всё ещё хочешь <em>сохранить семью.</em></h1>
-            <p class="review-lead">Если разговоры, обещания измениться и попытки вернуть её расположение уже не помогают, разберём, что произошло между вами и какие действия ещё могут изменить ситуацию.</p>
+            <h1>Восстановить отношения с женой, когда она <em>хочет уйти.</em></h1>
+            <p class="review-lead"><strong>Даже если жена охладела, отдалилась или заговорила о разводе, а разговоры, подарки и обещания уже не помогают.</strong> На личной встрече разберём причины кризиса, оценим возможность сохранить семью и составим план ближайших действий без уговоров, унижений и постоянных конфликтов.</p>
             <p class="review-personal">Лично со мной, Георгием Соколовским.</p>
             <div class="review-offer">
-              <strong>20 €</strong><span>Личный онлайн-разбор<br />Предварительный созвон бесплатный</span>
+              <strong>20 €</strong><span>60 минут лично со мной в Zoom<br />Предварительный созвон бесплатный</span>
             </div>
             <a class="review-button" href={cta('hero')} data-funnel-cta="personal_review" data-topic="overview" data-placement="hero">Записаться на личный разбор <span aria-hidden="true">↗</span></a>
-            <p class="review-note">Сначала мой помощник свяжется с тобой и поможет организовать встречу. Вебинар смотреть не нужно.</p>
+            <p class="review-note">Откроется форма бесплатного предварительного разговора с помощником. Оставь имя и телефон, чтобы согласовать личную встречу. Вебинар смотреть не нужно.</p>
           </div>
           <figure class="review-portrait">
             <AuthorPortrait alt="Георгий Соколовский, наставник для мужчин" loading="eager" sizes="(max-width: 760px) 100vw, 460px" />
-            <figcaption><strong>Георгий Соколовский</strong><span>Ментор для мужчин в кризисе отношений</span></figcaption>
+            <figcaption><strong>Георгий Соколовский</strong><span>Наставник для мужчин. Сам прошёл через кризис и восстановление семьи.</span></figcaption>
           </figure>
         </div>
       </section>
       <section class="review-section review-shell">
         <p class="review-kicker">Когда привычные способы больше не работают</p>
-        <h2>Ты пытаешься сохранить семью, но каждый новый разговор отдаляет вас друг от друга</h2>
-        <p class="review-intro">В такой ситуации мужчина часто готов на многое, лишь бы вернуть нормальные отношения. Но когда привычные решения перестают работать, приходится понять, что действительно происходит.</p>
+        <h2>Ты всё ещё хочешь сохранить семью. Но больше не понимаешь, как до неё достучаться.</h2>
+        <p class="review-intro">Вчера вы строили общие планы. Сегодня ты подбираешь слова перед каждым разговором, потому что боишься услышать, что она всё решила. Ниже ситуации, с которыми мужчины приходят разбираться в отношениях.</p>
         <div class="review-situations">
           {situations.map(([heading, body], i) => <article class="review-situation"><span class="review-number">{String(i + 1).padStart(2, '0')}</span><h3>{heading}</h3><p>{body}</p></article>)}
         </div>
         <div class="review-callout">
-          <p>На личном разборе мы начнём с конкретных событий в твоей семье: с последнего разговора, ссоры или момента, когда отношения начали меняться.</p>
+          <p>На личном разборе мы начнём с событий в твоей семье: с последнего разговора, ссоры или момента, когда отношения начали меняться. <small>Личная встреча 20 €. Заявка через бесплатный предварительный разговор с помощником.</small></p>
           <a class="review-button" href={cta('inline')} data-funnel-cta="personal_review" data-topic="overview" data-placement="inline">Разобрать мою ситуацию <span aria-hidden="true">↗</span></a>
         </div>
       </section>
@@ -79,18 +88,28 @@ const faqs = [
         <div class="review-shell review-insight-grid">
           <p class="review-kicker">Почему прежние попытки могут не помогать</p>
           <div>
-            <h2>Одних усилий недостаточно, когда непонятно, из-за чего изменились отношения</h2>
-            <p>Мужчина начинает больше помогать, старается не спорить, покупает подарки, обещает исправить ошибки. Ему кажется, что жена увидит его усилия и передумает уходить. Но это может не решить того, что между ними накопилось.</p>
-            <p>На встрече я помогу тебе разобраться, какие причины скрываются за конфликтами, где ты действуешь из страха потерять семью и что можешь изменить в собственном поведении. Мы будем говорить о твоих отношениях, а не о том, как должны вести себя все мужчины и женщины.</p>
+            <h2>Чем сильнее мужчина старается вернуть близость, тем больше он рискует потерять себя</h2>
+            <p>После слов о разводе он начинает больше помогать, отменяет свои планы, соглашается даже с тем, что считает несправедливым. Надеется, что жена увидит его усилия, перестанет злиться и снова захочет быть рядом. На несколько дней дома может стать спокойнее, но причины отдаления остаются.</p>
+            <p>Когда пытаешься любым способом остановить расставание, трудно отличить действия, которые действительно помогают отношениям, от тех, которыми ты пытаешься избежать отказа. На встрече мы разберём именно это: конкретные слова, поступки, повторяющиеся реакции и то, что ты можешь изменить со своей стороны.</p>
           </div>
         </div>
       </section>
       <section class="review-section review-shell">
         <p class="review-kicker">Что входит в личный разбор</p>
-        <h2>От неопределённости к конкретным решениям</h2>
-        <p class="review-intro">Мы разберём конкретные события в твоей семье и определим, какие действия сейчас имеют смысл.</p>
+        <h2>За 60 минут разберём твою ситуацию и определим, с чего начать</h2>
+        <p class="review-intro">Тебе не придётся пересказывать всю свою жизнь без понимания цели. Начнём с конкретного запроса и того, что сейчас происходит между тобой и женой.</p>
         <div class="review-results">
           {results.map(([heading, body], i) => <article><span class="review-number">{String(i + 1).padStart(2, '0')}</span><div><h3>{heading}</h3><p>{body}</p></div></article>)}
+        </div>
+      </section>
+      <section class="review-desires">
+        <div class="review-shell review-section">
+          <p class="review-kicker">Ради чего стоит разобраться в отношениях</p>
+          <h2>Хочется снова быть мужем, с которым считаются, и отцом, который рядом с детьми</h2>
+          <div class="review-desire-grid">
+            {desires.map(([heading, body]) => <article><h3>{heading}</h3><p>{body}</p></article>)}
+          </div>
+          <p class="review-desire-note">На разборе мы выясним, какие из этих изменений возможны в твоей ситуации и какие действия помогут к ним приблизиться. Решение о продолжении отношений остаётся за обоими супругами.</p>
         </div>
       </section>
       <section class="review-story">
@@ -98,33 +117,56 @@ const faqs = [
           <div class="review-story-image"><AuthorPortrait alt="Георгий Соколовский" sizes="(max-width: 760px) 100vw, 380px" /></div>
           <div>
             <p class="review-kicker">Почему я занимаюсь этой темой</p>
-            <h2>Я тоже переживал кризис в своём браке</h2>
-            <p>До помогающей практики я занимался бизнесом. Я знал, как брать на себя ответственность, решать проблемы и справляться с давлением. Но в собственных отношениях привычные способы решения проблем не всегда работали.</p>
-            <p>В моей семье был период, когда жена ушла с дочерью. Мне пришлось разбираться в своих реакциях, поступках и в том, что происходило в отношениях. Этот опыт стал одной из причин, по которым сегодня я работаю с мужчинами в кризисе брака.</p>
-            <p>Я понимаю, насколько важно для мужчины сохранить контакт с детьми, уважение к себе и возможность спокойно принимать решения, даже когда будущее семьи под вопросом.</p>
+            <h2>Однажды моя жена забрала дочь и уехала к матери</h2>
+            <p>У меня был свой бизнес. За пределами дома со мной считались, я привык решать сложные задачи, отвечать за людей и находить выход из трудных ситуаций. Дома всё было иначе.</p>
+            <p>Я убирал, мыл посуду, гулял с дочерью и снова слышал, что делаю что-то не так. Я хотел, чтобы дома было спокойно, и пытался исправить ситуацию очередным старанием. Но мы дошли до раздельной жизни.</p>
+            <p>Когда жена уехала с дочерью, мне пришлось разобраться, почему мои действия не давали результата, чего я не замечал в отношениях и что мог изменить в себе. Мне удалось восстановить свою семью.</p>
+            <p>Я знаю по собственному опыту, как трудно спокойно принимать решения, когда от следующего разговора с женой, как тебе кажется, зависит будущее семьи. Поэтому на встрече мы будем работать с твоими конкретными обстоятельствами.</p>
             <div class="review-signature"><strong>Георгий Соколовский</strong><span>Автор PRO Мужчин</span></div>
-            <div class="review-proof"><a href="/about/">Подробнее о моём опыте ↗</a><a href="https://t.me/georgy_sokolovsky/695" target="_blank" rel="noopener noreferrer">Отзывы о моей работе в Telegram ↗</a></div>
+            <div class="review-proof"><a href="/about/">Подробнее о моём опыте ↗</a><a href="/method/">Как я работаю ↗</a></div>
           </div>
         </div>
+      </section>
+      <section class="review-section review-shell review-evidence">
+        <p class="review-kicker">Мой подход и опыт работы</p>
+        <h2>Как я разбираю ситуации в отношениях</h2>
+        <p class="review-intro">Сначала смотрю, что именно повторяется в жизни человека и какие реакции мешают ему действовать иначе. Работаю с эмоциональными реакциями, привычными сценариями, личными границами и конкретными решениями.</p>
+        <div class="review-evidence-grid">
+          <article class="review-evidence-card">
+            <p class="review-kicker">Пример из моей практики</p>
+            <h3>Супруги пытались наладить отношения, но конфликты продолжались</h3>
+            <p>Мужчина старался вернуть расположение жены подарками и уступками. Претензии продолжались, и супруги в итоге разошлись. В работе мы обращались к накопившимся обидам и привычным реакциям обоих партнёров.</p>
+            <p>В своём опубликованном видео я рассказал, что после совместной работы отношения этой пары наладились. Это пример работы с обоими супругами, а не обещание такого же результата после одной встречи.</p>
+            <a class="review-source" href="https://www.youtube.com/watch?v=ZIsKTZCpN6I" target="_blank" rel="noopener noreferrer">Посмотреть мой рассказ о случае (2:10) ↗</a>
+          </article>
+          <article class="review-evidence-card">
+            <p class="review-kicker">Видеоотзыв о вебинаре</p>
+            <h3>Денис Пищук о моём подходе</h3>
+            <p>В опубликованном отзыве Денис говорит, что на вебинаре я помогал замечать сильные стороны, отмечать слабые и находить ответы на волнующие его вопросы.</p>
+            <p>Это отзыв об общем вебинаре, а не о платном личном разборе отношений.</p>
+            <a class="review-source" href="https://www.youtube.com/watch?v=Kz63QuxC0EQ" target="_blank" rel="noopener noreferrer">Смотреть оригинальный отзыв (0:55) ↗</a>
+          </article>
+        </div>
+        <p class="review-more-reviews"><a class="review-source" href="https://t.me/georgy_sokolovsky/695" target="_blank" rel="noopener noreferrer">Другие отзывы о моей работе в Telegram ↗</a></p>
       </section>
       <section id="booking" class="review-section review-shell review-booking">
         <div>
           <p class="review-kicker">Как записаться</p>
           <h2>Начнём с одной личной встречи</h2>
           <div class="review-steps">
-            <article><span>01</span><div><h3>Оставляешь заявку</h3><p>Оставляешь контакт для связи, чтобы мы могли согласовать встречу.</p></div></article>
-            <article><span>02</span><div><h3>Бесплатно разговариваешь с моим помощником</h3><p>Он уточняет ситуацию, объясняет формат и помогает согласовать дальнейшую запись.</p></div></article>
-            <article><span>03</span><div><h3>Мы встречаемся один на один</h3><p>На отдельной платной онлайн-сессии я лично разбираю твою ситуацию и вместе с тобой определяю дальнейшие действия.</p></div></article>
+            <article><span>01</span><div><h3>Оставляешь имя и телефон</h3><p>Кнопка откроет форму бесплатного предварительного разговора с помощником. На этом этапе платить ничего не нужно.</p></div></article>
+            <article><span>02</span><div><h3>Согласовываешь встречу с помощником</h3><p>Он уточнит твой запрос, объяснит формат и поможет договориться о времени личного разбора со мной. Предварительный разговор бесплатный.</p></div></article>
+            <article><span>03</span><div><h3>Мы встречаемся один на один в Zoom</h3><p>На 60-минутной личной встрече за 20 € разбираем твою ситуацию и составляем план ближайших действий.</p></div></article>
           </div>
         </div>
         <aside class="review-price-card">
           <p class="review-kicker">Индивидуальная сессия</p>
           <h3>Личный разбор отношений</h3>
           <div class="review-price">20 <span>€</span></div>
-          <p>Стоимость личной встречи с Георгием Соколовским. Предварительный разговор с помощником бесплатный.</p>
-          <ul><li>Индивидуальный онлайн-формат</li><li>Работа с твоей конкретной ситуацией</li><li>Рекомендации по дальнейшим действиям</li><li>Без обязательной покупки программы</li></ul>
-          <a class="review-button" href={cta('contacts')} data-funnel-cta="personal_review" data-topic="overview" data-placement="contacts">Оставить заявку <span aria-hidden="true">↗</span></a>
-          <p class="review-note">Запись начинается с бесплатного созвона с помощником.</p>
+          <p>60 минут в Zoom лично с Георгием Соколовским. Предварительный разговор с помощником бесплатный.</p>
+          <ul><li>60 минут индивидуальной работы</li><li>Разбор причин кризиса в твоей семье</li><li>План ближайших действий</li><li>Без обязательной покупки программы</li></ul>
+          <a class="review-button" href={cta('contacts')} data-funnel-cta="personal_review" data-topic="overview" data-placement="contacts">Записаться на личный разбор <span aria-hidden="true">↗</span></a>
+          <p class="review-note">Форма записи откроется на сайте gipnogeorge.com. Сначала бесплатный предварительный разговор, затем личная встреча за 20 €.</p>
         </aside>
       </section>
       <section class="review-section review-shell review-faq">
@@ -133,8 +175,8 @@ const faqs = [
       </section>
       <section class="review-final">
         <div class="review-shell review-final-grid">
-          <div><p class="review-kicker">PRO Мужчин</p><h2>Прежде чем предпринимать очередную попытку сохранить семью, разберись в том, что происходит между вами</h2><p>Обсудим твою ситуацию и определим, с чего стоит начать.</p></div>
-          <div><a class="review-button" href={cta('footer')} data-funnel-cta="personal_review" data-topic="overview" data-placement="footer">Записаться на разбор за 20 € <span aria-hidden="true">↗</span></a><p class="review-note">Первый разговор с помощником бесплатный.</p></div>
+          <div><p class="review-kicker">PRO Мужчин</p><h2>Разберись в том, что происходит между вами, прежде чем начинать ещё один разговор о сохранении семьи</h2><p>На личной встрече определим, что можно изменить и какие действия стоит предпринять в ближайшие дни.</p></div>
+          <div><a class="review-button" href={cta('footer')} data-funnel-cta="personal_review" data-topic="overview" data-placement="footer">Записаться на разбор за 20 € <span aria-hidden="true">↗</span></a><p class="review-note">Откроется форма бесплатного предварительного разговора с помощником.</p></div>
         </div>
       </section>
     </main>
@@ -142,7 +184,7 @@ const faqs = [
   <Footer />
 </BaseLayout>
 <style>
-  .review { --r-night:#14242d; --r-cream:#f6f3ed; --r-ink:#192a32; --r-accent:#a24a35; --r-gold:#e5c4a0; background:var(--r-cream); color:var(--r-ink); line-height:1.55; }
+  .review { --r-night:#14242d; --r-cream:#f6f3ed; --r-ink:#192a32; --r-accent:#8c402e; --r-gold:#e5c4a0; background:var(--r-cream); color:var(--r-ink); line-height:1.55; }
   .review-shell { width:min(1120px, calc(100% - 88px)); margin-inline:auto; }
   .review-header { background:var(--r-night); color:#fff; border-bottom:1px solid #ffffff26; }
   .review-header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
@@ -155,10 +197,11 @@ const faqs = [
   .review-kicker { font:700 12px/1.45 Inter,system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--r-accent); margin:0 0 20px; }
   .review-hero .review-kicker,.review-insight .review-kicker,.review-final .review-kicker { color:var(--r-gold); }
   .review h1,.review h2 { font-family:Inter,system-ui,sans-serif; font-weight:730; letter-spacing:-.045em; }
-  .review h1 { font-size:clamp(39px,4.7vw,68px); line-height:1.04; margin:0 0 24px; }
+  .review h1 { font-size:clamp(38px,4.5vw,64px); line-height:1.04; margin:0 0 24px; }
   .review h1 em { font-style:normal; color:var(--r-gold); }
   .review h2 { font-size:clamp(30px,3.8vw,48px); line-height:1.13; margin:0 0 22px; max-width:860px; }
   .review h3 { font-weight:700; font-size:21px; line-height:1.28; margin:0 0 12px; letter-spacing:-.018em; }
+  .review-lead strong { color:#fffaf4; font-weight:650; }
   .review-lead { max-width:630px; font-size:clamp(17px,1.7vw,21px); color:#e4e6e5; margin:0 0 19px; line-height:1.55; }
   .review-personal { color:#fff; font-weight:650; margin:0 0 25px; }
   .review-offer { display:flex; align-items:center; gap:18px; border-top:1px solid #ffffff28; padding-top:20px; margin-bottom:22px; }
@@ -178,12 +221,13 @@ const faqs = [
   .review-portrait figcaption span { font-size:13px; color:#d5d9d8; }
   .review-section { padding-block:86px; }
   .review-intro { max-width:780px; color:#505b5e; font-size:18px; margin:0 0 34px; }
-  .review-situations { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .review-situations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
   .review-situation { background:#fffcf6; border:1px solid #d9d4c9; border-radius:5px; padding:25px; }
   .review-number { display:block; color:var(--r-accent); font-size:12px; font-weight:750; letter-spacing:.1em; margin-bottom:15px; }
   .review-situation p,.review-results p,.review-steps p { color:#4c595e; font-size:16px; margin:0; }
   .review-callout { display:flex; justify-content:space-between; align-items:center; gap:28px; margin-top:30px; border-top:1px solid #c9c4b8; padding-top:28px; }
   .review-callout p { max-width:620px; font-size:17px; font-weight:600; margin:0; }
+  .review-callout small { display:block; margin-top:9px; font-size:13px; font-weight:400; color:#505b5e; }
   .review-callout .review-button { flex-shrink:0; }
   .review-insight { background:#253740; color:#fffaf4; padding-block:70px; }
   .review-insight-grid { display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr); gap:40px; }
@@ -192,7 +236,19 @@ const faqs = [
   .review-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; }
   .review-results article { display:grid; grid-template-columns:38px minmax(0,1fr); gap:12px; padding:26px 0; border-top:1px solid #d1cbc1; }
   .review-results article .review-number { padding-top:4px; }
-  .review-story { background:#e9e4da; padding-block:75px; }
+  .review-desires { background:#eee9df; }
+  .review-desire-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; }
+  .review-desire-grid article { border-top:1px solid #c9c4b8; padding:24px 0; }
+  .review-desire-grid p,.review-evidence-card p:not(.review-kicker) { color:#405057; font-size:16px; }
+  .review-desire-note { max-width:850px; margin:10px 0 0; color:#405057; font-size:16px; }
+  .review-story { background:#e9e4da; padding-block:75px; border-top:1px solid #d1cbc1; }
+  .review-evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+  .review-evidence-card { padding:28px; border:1px solid #d1cbc1; background:#fffcf6; border-radius:5px; }
+  .review-evidence-card h3 { font-size:23px; }
+  .review-source { color:#843c2e; font-weight:650; text-decoration:underline; text-underline-offset:3px; display:inline-block; overflow-wrap:anywhere; }
+  .review-more-reviews { margin:22px 0 0; }
+  .review-booking { border-top:1px solid #d1cbc1; }
+  .review-price-card .review-note { color:#405057; }
   .review-story-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); gap:clamp(30px,6vw,82px); align-items:center; }
   .review-story-image :global(img) { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 25%; }
   .review-story p:not(.review-kicker) { font-size:17px; line-height:1.7; margin:0 0 17px; }
@@ -237,19 +293,23 @@ const faqs = [
     .review-brand { font-size:23px; }
     .review-top-link { font-size:12px; }
     .review-hero-grid,.review-insight-grid,.review-story-grid,.review-booking,.review-faq,.review-final-grid { grid-template-columns:minmax(0,1fr); gap:28px; }
-    .review-hero-grid { padding:40px 0 36px; }
-    .review h1 { font-size:clamp(36px,8.7vw,49px); }
+    .review-hero-grid { padding:28px 0 30px; gap:20px; }
+    .review h1 { font-size:clamp(34px,8.5vw,47px); margin-bottom:17px; }
     .review h2 { font-size:clamp(29px,7vw,39px); }
     .review-kicker { font-size:11px; margin-bottom:15px; }
     .review-lead { font-size:17px; margin-bottom:17px; }
     .review-offer { margin-bottom:18px; padding-top:15px; }
     .review-personal { margin-bottom:18px; }
-    .review-portrait { max-width:430px; margin-inline:auto; width:100%; }
-    .review-portrait :global(img) { aspect-ratio:5/4; object-position:50% 23%; }
+    .review-portrait { max-width:100%; margin-inline:auto; width:100%; display:grid; grid-template-columns:82px minmax(0,1fr); align-items:center; gap:12px; }
+    .review-portrait :global(img) { width:82px; height:88px; aspect-ratio:auto; object-position:50% 23%; }
+    .review-portrait figcaption { padding:2px 6px 2px 0; }
+    .review-portrait figcaption strong { font-size:16px; }
+    .review-portrait figcaption span { font-size:12px; }
     .review-button { width:100%; min-height:56px; padding:15px 18px; }
     .review-section { padding-block:51px; }
     .review-insight,.review-story,.review-final { padding-block:47px; }
-    .review-situations,.review-results { grid-template-columns:minmax(0,1fr); }
+    .review-situations,.review-results,.review-desire-grid,.review-evidence-grid { grid-template-columns:minmax(0,1fr); }
+    .review-evidence-card { padding:22px; }
     .review-situation { padding:21px; }
     .review-number { margin-bottom:10px; }
     .review-intro { font-size:17px; margin-bottom:25px; }
