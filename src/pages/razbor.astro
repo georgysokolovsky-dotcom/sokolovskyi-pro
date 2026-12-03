@@ -45,6 +45,10 @@ const faqs = [
 ];
 ---
 <BaseLayout title={title} description={description} canonical={absoluteUrl('/razbor/')} robots="noindex, follow" context={{ page_id: 'razbor', page_type: 'site', topic: 'overview' }}>
+  <Fragment slot="head">
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+  </Fragment>
   <div class="review">
     <header class="review-header">
       <div class="review-shell review-header-inner">
@@ -57,8 +61,8 @@ const faqs = [
         <div class="review-shell review-hero-grid">
           <div class="review-hero-copy">
             <p class="review-kicker">Индивидуальный разбор отношений для мужчин</p>
-            <h1>Восстановить отношения с женой, когда она <em>хочет уйти.</em></h1>
-            <p class="review-lead"><strong>Даже если жена охладела, отдалилась или заговорила о разводе, а разговоры, подарки и обещания уже не помогают.</strong> На личной встрече разберём причины кризиса, оценим возможность сохранить семью и составим план ближайших действий без уговоров, унижений и постоянных конфликтов.</p>
+            <h1>Восстановить отношения с женой, когда она <em>охладела или хочет уйти.</em></h1>
+            <p class="review-lead"><strong>Даже если разговоры, подарки, уступки и обещания измениться уже не помогают.</strong> На личной встрече разберём причины кризиса, оценим возможность сохранить семью и составим план ближайших действий без уговоров, унижений и постоянных конфликтов.</p>
             <p class="review-personal">Лично со мной, Георгием Соколовским.</p>
             <div class="review-offer">
               <strong>20 €</strong><span>60 минут лично со мной в Zoom<br />Предварительный созвон бесплатный</span>
