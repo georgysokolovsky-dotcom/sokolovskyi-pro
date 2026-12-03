@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import AuthorPortrait from '../components/AuthorPortrait.astro';
+import { site } from '../data/site.js';
+import { absoluteUrl } from '../lib/site-routes.js';
+import { webinarHref } from '../lib/attribution.js';
+
+const title = 'Личный разбор отношений с Георгием Соколовским | PRO Мужчин';
+const description = 'Личный онлайн-разбор для мужчин, которые хотят сохранить семью, но не понимают, как действовать в кризисе отношений. Сессия с Георгием Соколовским за 20 €.';
+const cta = (placement) => webinarHref(site.reviewRoute, {
+  page_id: 'razbor', page_type: 'site', topic: 'overview', placement,
+}, { utm_source: 'direct', utm_medium: 'none', utm_campaign: 'mens_personal_review' });
+
+const situations = [
+  ['«Я больше тебя не люблю»', 'Ещё недавно вы обсуждали общие планы. Теперь жена говорит, что устала, и не хочет обсуждать будущее.'],
+  ['«Я же для семьи всё делал»', 'Ты работал, обеспечивал семью, помогал дома. А в разговоре о разводе слышишь претензии за все годы брака.'],
+  ['«Я готов всё исправить»', 'Ты уже извинялся, обещал измениться, предлагал начать сначала. Но она просит оставить её в покое.'],
+  ['«Мы живём как чужие»', 'Разговоры только о детях, покупках и бытовых делах. Объятия и близость почти исчезли.'],
+  ['«Я не хочу видеть детей только по выходным»', 'Тяжело представить, что после расставания придётся перестраивать привычную семейную жизнь.'],
+  ['«Я не понимаю, что ещё делать»', 'Любая попытка поговорить заканчивается ссорой, молчанием или новым разговором о разводе.'],
+];
+const results = [
+  ['Разобраться, что произошло', 'Разберём историю отношений, когда началось отдаление и какие события, реакции и привычки могли к этому привести.'],
+  ['Понять, какие действия ухудшают ситуацию', 'Посмотрим, что происходит, когда ты уговариваешь, оправдываешься, споришь или пытаешься вернуть близость уступками.'],
+  ['Определить реальные возможности', 'Отделим то, на что ты можешь влиять, от решений, которые остаются за женой. Разберём, есть ли основания работать над восстановлением отношений.'],
+  ['Выбрать ближайшие шаги', 'Обсудим, как вести следующий разговор, что стоит прекратить делать и какие изменения помогут тебе действовать спокойно и с уважением к себе.'],
+];
+const faqs = [
+  ['Личную сессию проводит Георгий', 'Да. Предварительный бесплатный созвон проводит мой помощник. Личный платный разбор провожу я.'],
+  ['Жена может не участвовать', 'На индивидуальный разбор ты приходишь один. Мы работаем с твоей ситуацией, твоими решениями и действиями.'],
+  ['Вебинар смотреть необязательно', 'Это самостоятельный способ начать работу со мной. Не нужно предварительно смотреть запись или покупать программу.'],
+  ['Разбор подходит и до официального развода, и после расставания', 'Мы оценим обстоятельства, реальные возможности диалога и то, что находится в твоей власти.'],
+  ['Решение о дальнейшей работе принимаешь ты', 'Сессия стоит 20 €. Если в твоей ситуации полезна более длительная работа, я могу предложить программу отдельно. Участие в ней необязательно.'],
+  ['Исход отношений нельзя гарантировать заранее', 'На встрече мы разбираем твою ситуацию и определяем дальнейшие действия. Решение о продолжении отношений зависит от обоих супругов.'],
+];
+---
+<BaseLayout title={title} description={description} canonical={absoluteUrl('/razbor/')} robots="noindex, follow" context={{ page_id: 'razbor', page_type: 'site', topic: 'overview' }}>
+  <div class="review">
+    <header class="review-header">
+      <div class="review-shell review-header-inner">
+        <a class="review-brand" href="/">PRO Мужчин<span>ЛИЧНАЯ РАБОТА</span></a>
+        <a class="review-top-link" href="#booking">Запись на разбор <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main>
+      <section class="review-hero">
+        <div class="review-shell review-hero-grid">
+          <div class="review-hero-copy">
+            <p class="review-kicker">Индивидуальный разбор отношений для мужчин</p>
+            <h1>Жена хочет развода, а ты всё ещё хочешь <em>сохранить семью.</em></h1>
+            <p class="review-lead">Если разговоры, обещания измениться и попытки вернуть её расположение уже не помогают, разберём, что произошло между вами и какие действия ещё могут изменить ситуацию.</p>
+            <p class="review-personal">Лично со мной, Георгием Соколовским.</p>
+            <div class="review-offer">
+              <strong>20 €</strong><span>Личный онлайн-разбор<br />Предварительный созвон бесплатный</span>
+            </div>
+            <a class="review-button" href={cta('hero')} data-funnel-cta="free_review" data-topic="overview" data-placement="hero">Записаться на личный разбор <span aria-hidden="true">↗</span></a>
+            <p class="review-note">Сначала мой помощник свяжется с тобой и поможет организовать встречу. Вебинар смотреть не нужно.</p>
+          </div>
+          <figure class="review-portrait">
+            <AuthorPortrait alt="Георгий Соколовский, наставник для мужчин" loading="eager" sizes="(max-width: 760px) 100vw, 460px" />
+            <figcaption><strong>Георгий Соколовский</strong><span>Ментор для мужчин в кризисе отношений</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="review-section review-shell">
+        <p class="review-kicker">Когда привычные способы больше не работают</p>
+        <h2>Ты пытаешься сохранить семью, но каждый новый разговор отдаляет вас друг от друга</h2>
+        <p class="review-intro">В такой ситуации мужчина часто готов на многое, лишь бы вернуть нормальные отношения. Но когда привычные решения перестают работать, приходится понять, что действительно происходит.</p>
+        <div class="review-situations">
+          {situations.map(([heading, body], i) => <article class="review-situation"><span class="review-number">{String(i + 1).padStart(2, '0')}</span><h3>{heading}</h3><p>{body}</p></article>)}
+        </div>
+        <div class="review-callout">
+          <p>Если хотя бы одна из этих ситуаций знакома, на личном разборе мы начнём с конкретных событий в твоей семье, а не с общих советов из интернета.</p>
+          <a class="review-button" href={cta('inline')} data-funnel-cta="free_review" data-topic="overview" data-placement="inline">Разобрать мою ситуацию <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="review-insight">
+        <div class="review-shell review-insight-grid">
+          <p class="review-kicker">Почему прежние попытки могут не помогать</p>
+          <div>
+            <h2>Одних усилий недостаточно, когда непонятно, из-за чего изменились отношения</h2>
+            <p>Мужчина начинает больше помогать, старается не спорить, покупает подарки, обещает исправить ошибки. Ему кажется, что жена увидит его усилия и передумает уходить. Но это может не решить того, что между ними накопилось.</p>
+            <p>На встрече я помогу тебе разобраться, какие причины скрываются за конфликтами, где ты действуешь из страха потерять семью и что можешь изменить в собственном поведении. Мы будем говорить о твоих отношениях, а не о том, как должны вести себя все мужчины и женщины.</p>
+          </div>
+        </div>
+      </section>
+      <section class="review-section review-shell">
+        <p class="review-kicker">Что входит в личный разбор</p>
+        <h2>От неопределённости к конкретным решениям</h2>
+        <p class="review-intro">Разбор нужен, чтобы понять, что происходит в твоей семье, и перестать действовать наугад.</p>
+        <div class="review-results">
+          {results.map(([heading, body], i) => <article><span class="review-number">{String(i + 1).padStart(2, '0')}</span><div><h3>{heading}</h3><p>{body}</p></div></article>)}
+        </div>
+      </section>
+      <section class="review-story">
+        <div class="review-shell review-story-grid">
+          <div class="review-story-image"><AuthorPortrait alt="Георгий Соколовский" sizes="(max-width: 760px) 100vw, 380px" /></div>
+          <div>
+            <p class="review-kicker">Почему я занимаюсь этой темой</p>
+            <h2>Я тоже переживал кризис в своём браке</h2>
+            <p>До помогающей практики я занимался бизнесом. Я знал, как брать на себя ответственность, решать проблемы и справляться с давлением. Но в собственных отношениях привычные способы решения проблем не всегда работали.</p>
+            <p>В моей семье был период, когда жена ушла с дочерью. Мне пришлось разбираться в своих реакциях, поступках и в том, что происходило в отношениях. Этот опыт стал одной из причин, по которым сегодня я работаю с мужчинами в кризисе брака.</p>
+            <p>Я понимаю, насколько важно для мужчины сохранить контакт с детьми, уважение к себе и возможность спокойно принимать решения, даже когда будущее семьи под вопросом.</p>
+            <div class="review-signature"><strong>Георгий Соколовский</strong><span>Автор PRO Мужчин</span></div>
+            <div class="review-proof"><a href="/about/">Подробнее о моём опыте ↗</a><a href="https://t.me/georgy_sokolovsky/695" target="_blank" rel="noopener noreferrer">Отзывы о моей работе в Telegram ↗</a></div>
+          </div>
+        </div>
+      </section>
+      <section id="booking" class="review-section review-shell review-booking">
+        <div>
+          <p class="review-kicker">Как записаться</p>
+          <h2>Начнём с одной личной встречи</h2>
+          <div class="review-steps">
+            <article><span>01</span><div><h3>Оставляешь заявку</h3><p>Переходишь к действующей форме записи и оставляешь контакт для связи.</p></div></article>
+            <article><span>02</span><div><h3>Бесплатно разговариваешь с моим помощником</h3><p>Он уточняет ситуацию, объясняет формат и помогает согласовать дальнейшую запись.</p></div></article>
+            <article><span>03</span><div><h3>Мы встречаемся один на один</h3><p>На отдельной платной онлайн-сессии я лично разбираю твою ситуацию и вместе с тобой определяю дальнейшие действия.</p></div></article>
+          </div>
+        </div>
+        <aside class="review-price-card">
+          <p class="review-kicker">Индивидуальная сессия</p>
+          <h3>Личный разбор отношений</h3>
+          <div class="review-price">20 <span>€</span></div>
+          <p>Стоимость личной встречи с Георгием Соколовским. Предварительный разговор с помощником бесплатный.</p>
+          <ul><li>Индивидуальный онлайн-формат</li><li>Работа с твоей конкретной ситуацией</li><li>Рекомендации по дальнейшим действиям</li><li>Без обязательной покупки программы</li></ul>
+          <a class="review-button" href={cta('contacts')} data-funnel-cta="free_review" data-topic="overview" data-placement="contacts">Оставить заявку <span aria-hidden="true">↗</span></a>
+          <p class="review-note">Запись начинается с бесплатного созвона с помощником.</p>
+        </aside>
+      </section>
+      <section class="review-section review-shell review-faq">
+        <div><p class="review-kicker">Условия встречи</p><h2>Всё, что важно знать до записи</h2></div>
+        <div>{faqs.map(([heading, body]) => <details><summary>{heading}</summary><p>{body}</p></details>)}</div>
+      </section>
+      <section class="review-final">
+        <div class="review-shell review-final-grid">
+          <div><p class="review-kicker">PRO Мужчин</p><h2>Прежде чем предпринимать очередную попытку сохранить семью, разберись в том, что происходит между вами</h2><p>Обсудим твою ситуацию и определим, с чего стоит начать.</p></div>
+          <div><a class="review-button" href={cta('footer')} data-funnel-cta="free_review" data-topic="overview" data-placement="footer">Записаться на разбор за 20 € <span aria-hidden="true">↗</span></a><p class="review-note">Первый разговор с помощником бесплатный.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Footer />
+</BaseLayout>
+<style>
+  .review { --r-night:#14242d; --r-cream:#f6f3ed; --r-ink:#192a32; --r-accent:#a24a35; --r-gold:#e5c4a0; background:var(--r-cream); color:var(--r-ink); line-height:1.55; }
+  .review-shell { width:min(1120px, calc(100% - 88px)); margin-inline:auto; }
+  .review-header { background:var(--r-night); color:#fff; border-bottom:1px solid #ffffff26; }
+  .review-header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .review-brand { font-size:26px; font-family:var(--display); letter-spacing:-.03em; line-height:1.1; }
+  .review-brand span { display:block; margin-top:4px; font:600 10px/1.3 Inter,system-ui,sans-serif; letter-spacing:.14em; color:var(--r-gold); }
+  .review-top-link { font-size:14px; color:#f7ede0; font-weight:600; }
+  .review-top-link span { margin-left:6px; color:var(--r-gold); }
+  .review-hero,.review-final { color:#fffaf4; background:var(--r-night); }
+  .review-hero-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr); gap:clamp(28px,5vw,76px); align-items:center; padding:64px 0 74px; }
+  .review-kicker { font:700 12px/1.45 Inter,system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--r-accent); margin:0 0 20px; }
+  .review-hero .review-kicker,.review-insight .review-kicker,.review-final .review-kicker { color:var(--r-gold); }
+  .review h1,.review h2 { font-family:Inter,system-ui,sans-serif; font-weight:730; letter-spacing:-.045em; }
+  .review h1 { font-size:clamp(39px,4.7vw,68px); line-height:1.04; margin:0 0 24px; }
+  .review h1 em { font-style:normal; color:var(--r-gold); }
+  .review h2 { font-size:clamp(30px,3.8vw,48px); line-height:1.13; margin:0 0 22px; max-width:860px; }
+  .review h3 { font-weight:700; font-size:21px; line-height:1.28; margin:0 0 12px; letter-spacing:-.018em; }
+  .review-lead { max-width:630px; font-size:clamp(17px,1.7vw,21px); color:#e4e6e5; margin:0 0 19px; line-height:1.55; }
+  .review-personal { color:#fff; font-weight:650; margin:0 0 25px; }
+  .review-offer { display:flex; align-items:center; gap:18px; border-top:1px solid #ffffff28; padding-top:20px; margin-bottom:22px; }
+  .review-offer strong { font-size:40px; line-height:1; white-space:nowrap; letter-spacing:-.04em; }
+  .review-offer span { font-size:13px; color:#e4e6e5; }
+  .review-button { display:inline-flex; min-height:58px; align-items:center; justify-content:space-between; gap:20px; background:var(--r-accent); color:#fff; font-size:16px; font-weight:680; text-align:left; padding:16px 23px; border-radius:4px; line-height:1.3; transition:background .15s ease; }
+  .review-button:hover { background:#853b2a; }
+  .review-button span { flex:none; font-size:19px; }
+  .review-button:focus-visible { outline:3px solid #d6a177; outline-offset:4px; }
+  .review-note { margin:13px 0 0; color:#d5d9d8; font-size:13px; line-height:1.5; max-width:480px; }
+  .review-portrait { margin:0; background:#243640; border:1px solid #ffffff26; padding:10px; }
+  .review-portrait :global(picture), .review-story-image :global(picture) { display:block; }
+  .review-portrait :global(img) { width:100%; aspect-ratio:4/4.5; object-fit:cover; object-position:50% 25%; }
+  .review-portrait figcaption { padding:18px 12px 12px; }
+  .review-portrait figcaption strong,.review-portrait figcaption span { display:block; }
+  .review-portrait figcaption strong { font-size:19px; }
+  .review-portrait figcaption span { font-size:13px; color:#d5d9d8; }
+  .review-section { padding-block:86px; }
+  .review-intro { max-width:780px; color:#505b5e; font-size:18px; margin:0 0 34px; }
+  .review-situations { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .review-situation { background:#fffcf6; border:1px solid #d9d4c9; border-radius:5px; padding:25px; }
+  .review-number { display:block; color:var(--r-accent); font-size:12px; font-weight:750; letter-spacing:.1em; margin-bottom:15px; }
+  .review-situation p,.review-results p,.review-steps p { color:#4c595e; font-size:16px; margin:0; }
+  .review-callout { display:flex; justify-content:space-between; align-items:center; gap:28px; margin-top:30px; border-top:1px solid #c9c4b8; padding-top:28px; }
+  .review-callout p { max-width:620px; font-size:17px; font-weight:600; margin:0; }
+  .review-callout .review-button { flex-shrink:0; }
+  .review-insight { background:#253740; color:#fffaf4; padding-block:70px; }
+  .review-insight-grid { display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr); gap:40px; }
+  .review-insight-grid p:not(.review-kicker) { font-size:18px; color:#e0e5e3; margin:0 0 18px; }
+  .review-insight-grid p:last-child { margin-bottom:0; }
+  .review-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; }
+  .review-results article { display:grid; grid-template-columns:38px minmax(0,1fr); gap:12px; padding:26px 0; border-top:1px solid #d1cbc1; }
+  .review-results article .review-number { padding-top:4px; }
+  .review-story { background:#e9e4da; padding-block:75px; }
+  .review-story-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); gap:clamp(30px,6vw,82px); align-items:center; }
+  .review-story-image :global(img) { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 25%; }
+  .review-story p:not(.review-kicker) { font-size:17px; line-height:1.7; margin:0 0 17px; }
+  .review-signature { margin-top:25px; padding-left:13px; border-left:3px solid var(--r-accent); }
+  .review-signature strong,.review-signature span { display:block; }
+  .review-signature span { color:#505b5e; font-size:14px; }
+  .review-proof { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:22px; }
+  .review-proof a { color:#843c2e; font-size:14px; font-weight:650; text-decoration:underline; text-underline-offset:3px; }
+  .review-booking { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(32px,6vw,78px); align-items:start; }
+  .review-steps article { display:grid; grid-template-columns:36px minmax(0,1fr); gap:16px; padding:22px 0; border-top:1px solid #d1cbc1; }
+  .review-steps article > span { color:var(--r-accent); font-size:13px; font-weight:750; padding-top:5px; }
+  .review-price-card { background:#fffcf6; border:1px solid #d1cbc1; border-top:4px solid var(--r-accent); border-radius:5px; padding:34px; }
+  .review-price-card h3 { font-size:27px; }
+  .review-price { color:var(--r-ink); font-size:72px; line-height:1; letter-spacing:-.06em; font-weight:720; margin:21px 0; }
+  .review-price span { font-size:40px; }
+  .review-price-card > p:not(.review-kicker) { color:#505b5e; font-size:15px; }
+  .review-price-card ul { list-style:none; padding:18px 0; margin:18px 0 22px; border-top:1px solid #ded8ce; border-bottom:1px solid #ded8ce; }
+  .review-price-card li { position:relative; padding-left:23px; margin:0 0 11px; font-size:15px; }
+  .review-price-card li:last-child { margin:0; }
+  .review-price-card li::before { content:'✓'; color:var(--r-accent); position:absolute; left:0; font-weight:750; }
+  .review-price-card .review-button { width:100%; }
+  .review-faq { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:50px; border-top:1px solid #d1cbc1; }
+  .review-faq details { border-bottom:1px solid #d1cbc1; padding:16px 0; }
+  .review-faq details:first-child { border-top:1px solid #d1cbc1; }
+  .review-faq summary { cursor:pointer; font-weight:650; font-size:17px; line-height:1.45; }
+  .review-faq details p { margin:12px 0 0; color:#505b5e; font-size:16px; }
+  .review-final { padding-block:66px; }
+  .review-final-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr); gap:45px; align-items:center; }
+  .review-final h2 { font-size:clamp(29px,3.3vw,42px); }
+  .review-final p:not(.review-kicker) { color:#e1e4e3; }
+  .review-final .review-button { width:100%; }
+  @media(max-width:900px) {
+    .review-shell { width:calc(100% - 52px); }
+    .review-hero-grid { gap:28px; }
+    .review-situations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .review-callout { align-items:flex-start; flex-direction:column; }
+    .review-price-card { padding:24px; }
+  }
+  @media(max-width:760px) {
+    .review-shell { width:calc(100% - 36px); }
+    .review-header-inner { min-height:64px; }
+    .review-brand { font-size:23px; }
+    .review-top-link { font-size:12px; }
+    .review-hero-grid,.review-insight-grid,.review-story-grid,.review-booking,.review-faq,.review-final-grid { grid-template-columns:minmax(0,1fr); gap:28px; }
+    .review-hero-grid { padding:40px 0 36px; }
+    .review h1 { font-size:clamp(36px,8.7vw,49px); }
+    .review h2 { font-size:clamp(29px,7vw,39px); }
+    .review-kicker { font-size:11px; margin-bottom:15px; }
+    .review-lead { font-size:17px; margin-bottom:17px; }
+    .review-offer { margin-bottom:18px; padding-top:15px; }
+    .review-personal { margin-bottom:18px; }
+    .review-portrait { max-width:430px; margin-inline:auto; width:100%; }
+    .review-portrait :global(img) { aspect-ratio:5/4; object-position:50% 23%; }
+    .review-button { width:100%; min-height:56px; padding:15px 18px; }
+    .review-section { padding-block:51px; }
+    .review-insight,.review-story,.review-final { padding-block:47px; }
+    .review-situations,.review-results { grid-template-columns:minmax(0,1fr); }
+    .review-situation { padding:21px; }
+    .review-number { margin-bottom:10px; }
+    .review-intro { font-size:17px; margin-bottom:25px; }
+    .review-story-image { max-width:380px; }
+    .review-story-image :global(img) { aspect-ratio:5/4; }
+    .review-price-card { padding:24px; }
+    .review-final-grid { gap:12px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .review-button { transition:none; } }
+</style>
