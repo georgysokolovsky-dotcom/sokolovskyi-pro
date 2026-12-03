@@ -135,3 +135,30 @@ test('blocked storage and local preview cannot enable analytics', () => {
 test('arbitrary URL query and hash never enter analytics location', () => {
   assert.equal(cleanPageLocation('https://sokolovskyi.pro/?email=private@example.com#private', { utm_source: 'telegram' }), 'https://sokolovskyi.pro/?utm_source=telegram');
 });
+
+
+test('personal review landing keeps its own direct campaign and preserves paid attribution', () => {
+  assert.equal(visitParams('https://sokolovskyi.pro/razbor/').utm_campaign, 'mens_personal_review');
+  assert.equal(visitParams('https://sokolovskyi.pro/').utm_campaign, 'mens_webinar');
+  assert.deepEqual(visitParams('https://sokolovskyi.pro/razbor/?utm_source=facebook&utm_medium=paid&utm_campaign=review_test'), { utm_source: 'facebook', utm_medium: 'paid', utm_campaign: 'review_test' });
+  const nodes = [{ value: '/go/free-review?page_id=razbor&page_type=site&topic=overview&placement=hero', getAttribute() { return this.value; }, setAttribute(_, v) { this.value = v; } }];
+  updateAttributionLinks({ querySelectorAll: () => nodes }, 'https://sokolovskyi.pro/razbor/?utm_source=facebook&utm_campaign=review_test&email=private');
+  const target = new URL(nodes[0].value, 'https://sokolovskyi.pro');
+  assert.equal(target.searchParams.get('page_id'), 'razbor');
+  assert.equal(target.searchParams.get('utm_campaign'), 'review_test');
+  assert.equal(target.searchParams.has('email'), false);
+});
+test('personal review CTA is measured separately and still requires analytics consent', () => {
+  const f = fixture();
+  const link = { dataset: { funnelCta: 'personal_review', topic: 'overview', placement: 'hero' } };
+  f.controller.cta(link);
+  assert.equal(f.events('personal_review_click').length, 0);
+  f.controller.choose('granted');
+  f.controller.cta(link);
+  assert.equal(f.events('personal_review_click').length, 1);
+  assert.equal(f.events('webinar_click').length, 0);
+  assert.equal(f.events('free_review_click').length, 0);
+  f.controller.choose('denied');
+  f.controller.cta(link);
+  assert.equal(f.events('personal_review_click').length, 1);
+});

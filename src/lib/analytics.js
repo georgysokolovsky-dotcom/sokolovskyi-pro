@@ -95,7 +95,7 @@ export function createAnalyticsController(win, doc, { measurementId = analytics.
     cta(link) {
       if (!canSend()) return;
       const data = link.dataset;
-      const eventName = data.funnelCta === 'free_review' ? 'free_review_click' : 'webinar_click';
+      const eventName = data.funnelCta === 'personal_review' ? 'personal_review_click' : data.funnelCta === 'free_review' ? 'free_review_click' : 'webinar_click';
       gtag('event', eventName, {
         ...eventParams(),
         article_id: safeToken(data.articleId) || undefined,

@@ -115,7 +115,7 @@ for (const route of sitemapRoutes) {
 const robotsText = await readFile(join(dist, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\/go\/?/i.test(robotsText)) errors.push('robots.txt blocks /go/, so crawlers cannot read its noindex directive');
 
-for (const route of ['/webinar/', '/go/webinar/', '/go/free-review/']) {
+for (const route of ['/webinar/', '/razbor/', '/go/webinar/', '/go/free-review/']) {
   const page = pages.get(route);
   if (!page) errors.push(`${route} was not built`);
   else if (page.indexable) errors.push(`${route} must be noindex`);

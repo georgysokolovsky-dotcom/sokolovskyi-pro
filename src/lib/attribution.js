@@ -34,7 +34,7 @@ export function visitParams(url, referrer = '') {
       return { utm_source: 'referral', utm_medium: 'referral' };
     }
   } catch { /* No usable referrer. */ }
-  return { ...defaultVisit };
+  return { ...defaultVisit, ...(new URL(url).pathname.replace(/\/+$/, '') === '/razbor' ? { utm_campaign: 'mens_personal_review' } : {}) };
 }
 
 export function webinarHref(route, context, visit = defaultVisit) {

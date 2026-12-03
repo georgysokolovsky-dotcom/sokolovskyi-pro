@@ -54,7 +54,7 @@ const faqs = [
             <div class="review-offer">
               <strong>20 €</strong><span>Личный онлайн-разбор<br />Предварительный созвон бесплатный</span>
             </div>
-            <a class="review-button" href={cta('hero')} data-funnel-cta="free_review" data-topic="overview" data-placement="hero">Записаться на личный разбор <span aria-hidden="true">↗</span></a>
+            <a class="review-button" href={cta('hero')} data-funnel-cta="personal_review" data-topic="overview" data-placement="hero">Записаться на личный разбор <span aria-hidden="true">↗</span></a>
             <p class="review-note">Сначала мой помощник свяжется с тобой и поможет организовать встречу. Вебинар смотреть не нужно.</p>
           </div>
           <figure class="review-portrait">
@@ -71,8 +71,8 @@ const faqs = [
           {situations.map(([heading, body], i) => <article class="review-situation"><span class="review-number">{String(i + 1).padStart(2, '0')}</span><h3>{heading}</h3><p>{body}</p></article>)}
         </div>
         <div class="review-callout">
-          <p>Если хотя бы одна из этих ситуаций знакома, на личном разборе мы начнём с конкретных событий в твоей семье, а не с общих советов из интернета.</p>
-          <a class="review-button" href={cta('inline')} data-funnel-cta="free_review" data-topic="overview" data-placement="inline">Разобрать мою ситуацию <span aria-hidden="true">↗</span></a>
+          <p>На личном разборе мы начнём с конкретных событий в твоей семье: с последнего разговора, ссоры или момента, когда отношения начали меняться.</p>
+          <a class="review-button" href={cta('inline')} data-funnel-cta="personal_review" data-topic="overview" data-placement="inline">Разобрать мою ситуацию <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section class="review-insight">
@@ -88,7 +88,7 @@ const faqs = [
       <section class="review-section review-shell">
         <p class="review-kicker">Что входит в личный разбор</p>
         <h2>От неопределённости к конкретным решениям</h2>
-        <p class="review-intro">Разбор нужен, чтобы понять, что происходит в твоей семье, и перестать действовать наугад.</p>
+        <p class="review-intro">Мы разберём конкретные события в твоей семье и определим, какие действия сейчас имеют смысл.</p>
         <div class="review-results">
           {results.map(([heading, body], i) => <article><span class="review-number">{String(i + 1).padStart(2, '0')}</span><div><h3>{heading}</h3><p>{body}</p></div></article>)}
         </div>
@@ -112,7 +112,7 @@ const faqs = [
           <p class="review-kicker">Как записаться</p>
           <h2>Начнём с одной личной встречи</h2>
           <div class="review-steps">
-            <article><span>01</span><div><h3>Оставляешь заявку</h3><p>Переходишь к действующей форме записи и оставляешь контакт для связи.</p></div></article>
+            <article><span>01</span><div><h3>Оставляешь заявку</h3><p>Оставляешь контакт для связи, чтобы мы могли согласовать встречу.</p></div></article>
             <article><span>02</span><div><h3>Бесплатно разговариваешь с моим помощником</h3><p>Он уточняет ситуацию, объясняет формат и помогает согласовать дальнейшую запись.</p></div></article>
             <article><span>03</span><div><h3>Мы встречаемся один на один</h3><p>На отдельной платной онлайн-сессии я лично разбираю твою ситуацию и вместе с тобой определяю дальнейшие действия.</p></div></article>
           </div>
@@ -123,7 +123,7 @@ const faqs = [
           <div class="review-price">20 <span>€</span></div>
           <p>Стоимость личной встречи с Георгием Соколовским. Предварительный разговор с помощником бесплатный.</p>
           <ul><li>Индивидуальный онлайн-формат</li><li>Работа с твоей конкретной ситуацией</li><li>Рекомендации по дальнейшим действиям</li><li>Без обязательной покупки программы</li></ul>
-          <a class="review-button" href={cta('contacts')} data-funnel-cta="free_review" data-topic="overview" data-placement="contacts">Оставить заявку <span aria-hidden="true">↗</span></a>
+          <a class="review-button" href={cta('contacts')} data-funnel-cta="personal_review" data-topic="overview" data-placement="contacts">Оставить заявку <span aria-hidden="true">↗</span></a>
           <p class="review-note">Запись начинается с бесплатного созвона с помощником.</p>
         </aside>
       </section>
@@ -134,7 +134,7 @@ const faqs = [
       <section class="review-final">
         <div class="review-shell review-final-grid">
           <div><p class="review-kicker">PRO Мужчин</p><h2>Прежде чем предпринимать очередную попытку сохранить семью, разберись в том, что происходит между вами</h2><p>Обсудим твою ситуацию и определим, с чего стоит начать.</p></div>
-          <div><a class="review-button" href={cta('footer')} data-funnel-cta="free_review" data-topic="overview" data-placement="footer">Записаться на разбор за 20 € <span aria-hidden="true">↗</span></a><p class="review-note">Первый разговор с помощником бесплатный.</p></div>
+          <div><a class="review-button" href={cta('footer')} data-funnel-cta="personal_review" data-topic="overview" data-placement="footer">Записаться на разбор за 20 € <span aria-hidden="true">↗</span></a><p class="review-note">Первый разговор с помощником бесплатный.</p></div>
         </div>
       </section>
     </main>
