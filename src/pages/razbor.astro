@@ -71,7 +71,7 @@ const faqs = [
             <p class="review-note">Откроется форма бесплатного предварительного разговора с помощником. Оставь имя и телефон, чтобы согласовать личную встречу. Вебинар смотреть не нужно.</p>
           </div>
           <figure class="review-portrait">
-            <AuthorPortrait alt="Георгий Соколовский, наставник для мужчин" loading="eager" sizes="(max-width: 760px) 100vw, 460px" />
+            <AuthorPortrait alt="Георгий Соколовский, наставник для мужчин" loading="eager" sizes="(max-width: 760px) 82px, (max-width: 900px) 320px, 430px" />
             <figcaption><strong>Георгий Соколовский</strong><span>Наставник для мужчин. Сам прошёл через кризис и восстановление семьи.</span></figcaption>
           </figure>
         </div>
@@ -118,7 +118,7 @@ const faqs = [
       </section>
       <section class="review-story">
         <div class="review-shell review-story-grid">
-          <div class="review-story-image"><AuthorPortrait alt="Георгий Соколовский" sizes="(max-width: 760px) 100vw, 380px" /></div>
+          <div class="review-story-image"><AuthorPortrait alt="Георгий Соколовский" sizes="(max-width: 760px) 240px, 360px" /></div>
           <div>
             <p class="review-kicker">Почему я занимаюсь этой темой</p>
             <h2>Однажды моя жена забрала дочь и уехала к матери</h2>
@@ -216,9 +216,12 @@ const faqs = [
   .review-button span { flex:none; font-size:19px; }
   .review-button:focus-visible { outline:3px solid #d6a177; outline-offset:4px; }
   .review-note { margin:13px 0 0; color:#d5d9d8; font-size:13px; line-height:1.5; max-width:480px; }
-  .review-portrait { margin:0; background:#243640; border:1px solid #ffffff26; padding:10px; }
-  .review-portrait :global(picture), .review-story-image :global(picture) { display:block; }
-  .review-portrait :global(img) { width:100%; aspect-ratio:4/4.5; object-fit:cover; object-position:50% 25%; }
+  .review-portrait { margin:0; background:#243640; border:1px solid #ffffff26; padding:10px; width:min(100%, 430px); justify-self:center; min-width:0; }
+  /* Explicitly bound picture and image height: Astro supplies intrinsic width/height
+     attributes, so width plus aspect-ratio alone does not constrain the portrait. */
+  .review-portrait :global(picture), .review-story-image :global(picture) { display:block; overflow:hidden; width:100%; min-width:0; }
+  .review-portrait :global(picture) { height:clamp(280px, 36vw, 440px); background:#243640; }
+  .review-portrait :global(img), .review-story-image :global(img) { display:block; width:100% !important; height:100% !important; max-width:100%; max-height:100%; aspect-ratio:auto; object-fit:contain; object-position:center; }
   .review-portrait figcaption { padding:18px 12px 12px; }
   .review-portrait figcaption strong,.review-portrait figcaption span { display:block; }
   .review-portrait figcaption strong { font-size:19px; }
@@ -254,7 +257,8 @@ const faqs = [
   .review-booking { border-top:1px solid #d1cbc1; }
   .review-price-card .review-note { color:#405057; }
   .review-story-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); gap:clamp(30px,6vw,82px); align-items:center; }
-  .review-story-image :global(img) { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 25%; }
+  .review-story-image { width:min(100%, 360px); min-width:0; justify-self:center; }
+  .review-story-image :global(picture) { height:clamp(300px, 34vw, 400px); background:#e9e4da; }
   .review-story p:not(.review-kicker) { font-size:17px; line-height:1.7; margin:0 0 17px; }
   .review-signature { margin-top:25px; padding-left:13px; border-left:3px solid var(--r-accent); }
   .review-signature strong,.review-signature span { display:block; }
@@ -305,7 +309,8 @@ const faqs = [
     .review-offer { margin-bottom:18px; padding-top:15px; }
     .review-personal { margin-bottom:18px; }
     .review-portrait { max-width:100%; margin-inline:auto; width:100%; display:grid; grid-template-columns:82px minmax(0,1fr); align-items:center; gap:12px; }
-    .review-portrait :global(img) { width:82px; height:88px; aspect-ratio:auto; object-position:50% 23%; }
+    .review-portrait :global(picture) { width:82px; height:88px; }
+    .review-portrait :global(img) { object-position:center; }
     .review-portrait figcaption { padding:2px 6px 2px 0; }
     .review-portrait figcaption strong { font-size:16px; }
     .review-portrait figcaption span { font-size:12px; }
@@ -317,8 +322,9 @@ const faqs = [
     .review-situation { padding:21px; }
     .review-number { margin-bottom:10px; }
     .review-intro { font-size:17px; margin-bottom:25px; }
-    .review-story-image { max-width:380px; }
-    .review-story-image :global(img) { aspect-ratio:5/4; }
+    .review-story-image { width:min(100%, 240px); margin-inline:auto; }
+    .review-story-image :global(picture) { height:260px; }
+    .review-story-grid { gap:24px; }
     .review-price-card { padding:24px; }
     .review-final-grid { gap:12px; }
   }
