@@ -7,6 +7,7 @@ Keep existing /go/webinar and /go/free-review routes, Tilda watch pages, current
 - WebinarStars webinar 31195 and Tilda page 434456003 use the same video xCBURZSRB3M. Old scenario duration 90:52.
 - Old sales buttons appear at 55:45 and 87:42 and lead to https://gipnogeorge.com/creator/diagnostica/?webinar=31195. Replace in the test copy with the current application path https://gipnogeorge.com/web/neuromagic/devaluation_man_apply after verifying contact attribution and lead delivery.
 - Control Tilda page https://gipnogeorge.com/web/neuromagic/devaluation_man_watch_v2 uses YouTube controls=1.
+- The man-design page links to SmartSender deep link 350546, which subscribes visitors to the separate funnel named “нев Вебинар 3 шага как стать мужчиной, с которым считаются, ценят и боятся потерять (копия)”. Verify that specific funnel and its actual room link before switching; do not assume it is funnel 1435802.
 - The SmartSender funnel 1435802 uses MEN_REC_20261120_* tags and timed messages. OPENED is not evidence that a visitor watched the offer; do not treat a timer or button click as a completed viewing.
 - The old room has scripted comments and reaction inflation enabled. Use only authentic archived comments, with appropriate disclosure and privacy, disable artificial reaction counts and do not claim a prerecorded event is a live broadcast.
 - The man-design page currently says one live broadcast/no replay and displays remaining seats. For scheduled replay, use accurate disclosure and actual capacity only.
