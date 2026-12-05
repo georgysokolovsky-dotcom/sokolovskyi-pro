@@ -5,7 +5,7 @@ const root = process.cwd();
 const dist = join(root, 'dist');
 const exists = async (path) => access(path).then(() => true).catch(() => false);
 const routeFile = (path) => join(dist, path === '/' ? 'index.html' : path === '/404' ? '404.html' : path === '/go/webinar' ? 'go/webinar/index.html' : path.replace(/^\//, '') + 'index.html');
-const required = ['/', '/about/', '/method/', '/webinar/', '/razbor/', '/articles/', '/topics/', '/contacts/', '/editorial-policy/', '/privacy-policy/', '/cookie-policy/', '/personal-data-consent/', '/information-boundaries/', '/go/webinar', '/go/free-review/', '/404'];
+const required = ['/', '/about/', '/method/', '/webinar/', '/razbor/', '/articles/', '/topics/', '/contacts/', '/editorial-policy/', '/privacy-policy/', '/cookie-policy/', '/personal-data-consent/', '/information-boundaries/', '/go/webinar', '/go/webinar-stars/', '/go/free-review/', '/404'];
 const baseline = JSON.parse(await readFile(join(root, 'migration/baseline/route-manifest.json'), 'utf8'));
 const errors = [];
 
@@ -23,6 +23,7 @@ if (!sitemap) errors.push('missing sitemap.xml');
 if (sitemap.includes('/go/') || sitemap.includes('/404') || sitemap.includes('/cases')) errors.push('sitemap contains an excluded service, error, or empty route');
 for (const [route, destination] of [
   ['/go/webinar', 'https://gipnogeorge.com/web/neuromagic/devaluation_man_watch_v2'],
+  ['/go/webinar-stars/', 'https://efir.webinar-stars.com/webinar/5071c97bc4cfde5/'],
   ['/go/free-review/', 'https://gipnogeorge.com/web/neuromagic/devaluation_man_apply'],
 ]) {
   const html = await readFile(routeFile(route), 'utf8').catch(() => '');
