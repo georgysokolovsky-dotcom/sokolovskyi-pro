@@ -1,0 +1,48 @@
+---
+// Historical room; verify schedule, CTA and replay disclosure before publishing.
+const scheduledTarget = 'https://efir.webinar-stars.com/webinar/5071c97bc4cfde5/';
+
+
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Показ вебинара по расписанию | PRO Мужчин</title>
+    <meta name="description" content="Переход в комнату показа записи вебинара по расписанию." />
+    <meta name="robots" content="noindex, follow" />
+    <meta property="og:title" content="Показ вебинара по расписанию | PRO Мужчин" />
+    <meta property="og:description" content="Переход в комнату показа записи вебинара по расписанию." />
+    <meta name="twitter:card" content="summary" />
+    <style>
+      :root { font-family: system-ui, sans-serif; color: #f7f5ef; background: #121c23; }
+      * { box-sizing: border-box; }
+      body { display: grid; min-height: 100vh; place-content: center; margin: 0; padding: 36px; text-align: center; }
+      .mark { margin-bottom: 40px; font: 32px/1 Georgia, serif; }
+      h1 { max-width: 760px; margin: 0 0 13px; font: 400 clamp(42px, 6vw, 55px)/.98 Georgia, serif; }
+      p { color: rgba(247, 245, 239, .7); }
+      a { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 27px; color: #fffaf5; background: #ad533e; text-decoration: none; font-size: 14px; transition: background .2s ease; }
+      a:hover, a:active { background: #8e3f2f; }
+      a:focus-visible { outline: 3px solid #d77d65; outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main class="redirect-page">
+      <div class="mark">PRO Мужчин</div>
+      <h1>Открываем комнату показа…</h1>
+      <p>Это показ записи вебинара по расписанию. Если переход не продолжился автоматически, используй ссылку ниже.</p>
+      <a id="webinar-fallback" href={scheduledTarget}>Войти в комнату показа</a>
+    </main>
+    <script>
+      import { allowedParams } from '../../../lib/attribution.js';
+      const link = document.querySelector<HTMLAnchorElement>('#webinar-fallback');
+      if (link) {
+        const target = new URL(link.href);
+        Object.entries(allowedParams(new URLSearchParams(window.location.search))).forEach(([key, value]) => target.searchParams.set(key, value));
+        link.href = target.toString();
+        window.location.replace(link.href);
+      }
+    </script>
+  </body>
+</html>
