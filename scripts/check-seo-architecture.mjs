@@ -115,7 +115,18 @@ for (const route of sitemapRoutes) {
 const robotsText = await readFile(join(dist, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\/go\/?/i.test(robotsText)) errors.push('robots.txt blocks /go/, so crawlers cannot read its noindex directive');
 
-for (const route of ['/webinar/', '/razbor/', '/go/webinar/', '/go/free-review/']) {
+const webinar = pages.get('/webinar/');
+if (!webinar?.indexable || webinar.canonical !== `${origin}/webinar/`) errors.push('/webinar/ must be indexable, with a self-canonical URL');
+if (sitemapRoutes.filter((route) => route === '/webinar/').length !== 1) errors.push('/webinar/ must appear once in sitemap.xml');
+if (webinar && !webinar.html.includes('href="/go/webinar?')) errors.push('/webinar/: existing viewer handoff is missing');
+const rootPage = pages.get('/');
+if (!rootPage || attribute(rootPage.html, 'meta', 'name', 'msvalidate.01') !== 'E84A8C19283C8BC7F43FAC07795157C6') errors.push('Homepage is missing the exact Bing Webmaster verification meta tag');
+const authorPage = pages.get('/about/');
+const authorSchema = authorPage && [...authorPage.html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1])).find((data) => data['@type'] === 'Person');
+const profiles = ['https://www.youtube.com/channel/UCPmWBrtq7bppYOtBh936Jpw', 'https://www.instagram.com/george.sokolovsky/'];
+if (!authorSchema || profiles.some((profile) => !authorSchema.sameAs?.includes(profile) || !authorPage.html.includes(`href="${profile}"`))) errors.push('/about/: verified author profiles must be linked visibly and in Person JSON-LD');
+
+for (const route of ['/razbor/', '/go/webinar/', '/go/free-review/']) {
   const page = pages.get(route);
   if (!page) errors.push(`${route} was not built`);
   else if (page.indexable) errors.push(`${route} must be noindex`);
