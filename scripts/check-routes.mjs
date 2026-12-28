@@ -23,7 +23,7 @@ if (!sitemap) errors.push('missing sitemap.xml');
 if (sitemap.includes('/go/') || sitemap.includes('/404') || sitemap.includes('/cases')) errors.push('sitemap contains an excluded service, error, or empty route');
 for (const [route, destination] of [
   ['/go/webinar', 'https://gipnogeorge.com/web/neuromagic/devaluation_man_watch_v2'],
-  ['/go/free-review/', 'https://gipnogeorge.com/web/neuromagic/devaluation_man_apply'],
+  ['/go/free-review/', 'https://gipnogeorge.com/men-personal-review'],
 ]) {
   const html = await readFile(routeFile(route), 'utf8').catch(() => '');
   if (!html.includes(`href="${destination}"`)) errors.push(`${route}: incorrect external destination or missing no-script fallback`);

@@ -7,8 +7,8 @@ const { articleId = page.article_id, topic = page.topic, placement = 'footer', s
 const allowedPlacement = webinarPlacements.includes(placement) ? placement : 'footer';
 const context = { article_id: page.page_type === 'article' ? articleId : '', topic, placement: allowedPlacement, page_id: page.page_id, page_type: page.page_type };
 const isFreeReview = type === 'free_review' || topic === 'izmena';
-const destination = isFreeReview ? 'free_review' : 'webinar';
+const destination = isFreeReview ? 'personal_review' : 'webinar';
 const route = isFreeReview ? site.reviewRoute : site.webinarRoute;
-const reviewLabel = ['header', 'header_mobile'].includes(allowedPlacement) ? 'На бесплатный разбор' : 'На бесплатный разбор с помощником';
+const reviewLabel = ['header', 'header_mobile'].includes(allowedPlacement) ? 'На личный разбор' : 'На личный разбор с Георгием';
 ---
 <a class={className} href={webinarHref(route, context)} data-funnel-cta={destination} data-webinar-cta={isFreeReview ? undefined : ''} data-article-id={page.page_type === 'article' ? articleId : ''} data-topic={topic} data-search-intent={searchIntent} data-placement={allowedPlacement}>{isFreeReview ? reviewLabel : <slot>Смотреть запись вебинара</slot>}</a>
