@@ -5,33 +5,66 @@ import Footer from '../components/Footer.astro';
 import PageIntro from '../components/PageIntro.astro';
 import ArticleCta from '../components/ArticleCta.astro';
 import { pageMeta } from '../data/pages.js';
+import { authors } from '../data/authors.js';
 import { absoluteUrl } from '../lib/site-routes.js';
-import { buildBreadcrumbJsonLd, robotsForPage } from '../lib/seo.js';
+import { buildBreadcrumbJsonLd, buildPersonJsonLd, robotsForPage } from '../lib/seo.js';
 
 const breadcrumbItems = [{ label: 'Бесплатный вебинар' }];
 const meta = pageMeta.webinar;
+const author = authors['georgiy-sokolovsky'];
+const canonical = absoluteUrl('/webinar/');
+const webinarPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical + '#webpage',
+  url: canonical,
+  name: meta.title,
+  description: meta.description,
+  inLanguage: 'ru-RU',
+  author: { '@id': author.personId },
+  isPartOf: { '@id': 'https://sokolovskyi.pro/#website' },
+};
 ---
-<BaseLayout title={meta.title} description={meta.description} canonical={absoluteUrl('/webinar/')} robots={robotsForPage({ indexable: false })} jsonLd={[buildBreadcrumbJsonLd(breadcrumbItems)]}>
+<BaseLayout title={meta.title} description={meta.description} canonical={canonical} robots={robotsForPage()} jsonLd={[webinarPage, buildPersonJsonLd(), buildBreadcrumbJsonLd(breadcrumbItems)]}>
   <Header />
   <main>
-    <PageIntro dark breadcrumbs={breadcrumbItems} title="Перестать уговаривать и разобраться в своих действиях" lead="Бесплатный вебинар в записи, около 90 минут. Я рассказываю о своём кризисе в браке, разбираю привычку заслуживать внимание женщины и предлагаю практику для самостоятельной работы.">
+    <PageIntro dark breadcrumbs={breadcrumbItems} title="Бесплатный вебинар для мужчин: что делать, если жена отдалилась или хочет уйти" lead="Если ты многое сделал для семьи, а теперь слышишь «Я уже всё решила», трудно не начать уговаривать и обещать. На собственном примере я покажу, почему привычные попытки вернуть близость не всегда помогают и с чего можно начать работу над собой.">
       <ArticleCta placement="webinar" articleId="webinar" topic="overview">Смотреть запись бесплатно</ArticleCta>
+      <p>Георгий Соколовский, ментор для мужчин. Вебинар-практикум в записи, около 90 минут.</p>
     </PageIntro>
     <section class="webinar-detail shell section-space">
-      <div class="webinar-detail__intro"><p class="section-label">Что внутри записи</p><h2>От попыток заслужить внимание к своим решениям</h2><p>Вебинар подойдёт, если жена отдалилась, говорит о расставании, а ты постоянно подбираешь слова и поступки, чтобы изменить её решение.</p></div>
+      <div class="webinar-detail__intro"><p class="section-label">Кому полезен вебинар</p><h2>Когда ты хочешь разобраться в отношениях, но не знаешь, что делать дальше</h2><p>Этот мастер-класс для мужчин, которые хотят понять собственные реакции и вернуть уверенность в своих решениях. Не нужно ждать окончательного решения о разводе, чтобы начать.</p></div>
       <div class="webinar-steps">
-        <div><span>01</span><div><h3>Увидеть ситуацию на конкретной истории</h3><p>Я рассказываю о времени, когда моя жена ушла с дочерью, и о своей работе над отношениями.</p></div></div>
-        <div><span>02</span><div><h3>Заметить попытки заслужить одобрение</h3><p>Разбираю подарки, уговоры и постоянные уступки, за которыми стоит страх потерять отношения.</p></div></div>
-        <div><span>03</span><div><h3>Выполнить практику из вебинара</h3><p>В заключительной части провожу практику, чтобы ты мог понаблюдать за своей реакцией и связать разбор со своей ситуацией.</p></div></div>
+        <div><span>01</span><div><h3>Она отдаляется, хотя ты стараешься</h3><p>Ты больше помогаешь по дому, предлагаешь поговорить, пытаешься проявить внимание. Вместо близости получаешь всё больше дистанции.</p></div></div>
+        <div><span>02</span><div><h3>Разговоры об отношениях заканчиваются спором</h3><p>На работе ты умеешь принимать решения, а дома оправдываешься и обещаешь даже то, в чём сам не уверен. Ты хочешь понять, как иначе отвечать на её слова.</p></div></div>
+        <div><span>03</span><div><h3>Она заговорила о разводе</h3><p>Ты хочешь сохранить семью, но не хочешь терять себя в бесконечных уговорах. Сначала важно понять, какие изменения зависят от тебя и каких решений ты не можешь принимать за неё.</p></div></div>
       </div>
     </section>
     <section class="webinar-detail shell section-space">
-      <div class="webinar-detail__intro"><p class="section-label">После просмотра</p><h2>Личный разбор со мной</h2><p>Если захочешь разобрать свою ситуацию лично со мной, оставь заявку на странице просмотра. Мой помощник свяжется с тобой, уточнит условия и согласует время нашей встречи.</p></div>
+      <div class="webinar-detail__intro"><p class="section-label">Программа вебинара</p><h2>От попыток заслужить внимание к своим решениям</h2><p>В записи есть моя история кризиса в браке, разбор привычных реакций, вопросы участников прошедшего эфира и практика.</p></div>
       <div class="webinar-steps">
-        <div><span>01</span><div><h3>Оставить заявку на личный разбор</h3><p>Мой помощник уточнит твой запрос, объяснит условия для участников вебинара и согласует время встречи со мной.</p></div></div>
-        <div><span>02</span><div><h3>Разобрать твою ситуацию лично со мной</h3><p>На встрече мы разберём, что происходит в твоих отношениях и какие действия помогут тебе определиться с дальнейшими шагами. Если понадобится более длительная работа, я могу предложить программу отдельно.</p></div></div>
+        <div><span>01</span><div><h3>Что происходило в моей семье</h3><p>Я рассказываю о времени, когда моя жена ушла с дочерью, о том, что я пытался делать, и о своей работе над отношениями.</p></div></div>
+        <div><span>02</span><div><h3>Почему уговоры и постоянные уступки не решают проблему</h3><p>Разбираю привычку оправдываться, дарить подарки, менять свои решения в ожидании одобрения супруги. Что ты делаешь потому, что сам этого хочешь, и что — лишь бы она не ушла?</p></div></div>
+        <div><span>03</span><div><h3>Практика «Первопричина обесценивания»</h3><p>В заключительной части мы обращаемся к конкретной ситуации: ты вспоминаешь недавний разговор и замечаешь, что происходило в тебе перед тем, как ты начал оправдываться, уговаривать или обещать. Это возможность увидеть собственную привычную реакцию.</p></div></div>
+      </div>
+    </section>
+    <section class="webinar-detail shell section-space">
+      <div class="webinar-detail__intro"><p class="section-label">Как смотреть</p><h2>Выдели около 90 минут для себя</h2><p>Это запись прошедшего вебинара, а не новый прямой эфир. По кнопке откроется страница просмотра. Найди спокойное место, не включай параллельно рабочие задачи и вспомни один недавний разговор, после которого ты остался недоволен своим поведением. Так тебе будет проще выполнить практику.</p></div>
+      <div class="webinar-steps">
+        <div><span>01</span><div><h3>Кто ведёт мастер-класс?</h3><p><a href="/about/">Георгий Соколовский</a>, автор PRO Мужчин и ментор для мужчин. О моих принципах работы можно прочитать в разделе <a href="/method/">«Подход»</a>.</p></div></div>
+        <div><span>02</span><div><h3>Можно ли смотреть один, без супруги?</h3><p>Да. Практика посвящена твоим действиям, решениям и реакциям; участие супруги не требуется. Вебинар не обещает, что другой человек изменит свои чувства или вернётся в отношения.</p></div></div>
+        <div><span>03</span><div><h3>Что дальше после просмотра?</h3><p>Если захочешь разобрать свою ситуацию лично со мной, оставь заявку на странице просмотра. Мой помощник уточнит запрос, объяснит условия для участников вебинара и согласует время нашей встречи. Если потребуется более длительная работа, я могу предложить программу отдельно.</p></div></div>
         <ArticleCta placement="webinar" articleId="webinar" topic="overview">Смотреть запись бесплатно</ArticleCta>
       </div>
+    </section>
+    <section class="webinar-detail shell section-space">
+      <div class="webinar-detail__intro"><p class="section-label">Материалы PRO Мужчин</p><h2>С чего можно начать прямо сейчас</h2><p>Выбери статью под свою ситуацию. Материалы можно читать бесплатно, без предварительной регистрации.</p></div>
+      <ul>
+        <li><a href="/articles/zhena-hochet-razvoda-chto-delat/">Жена хочет развода: что делать мужчине</a></li>
+        <li><a href="/articles/zhena-ohladela-chto-delat/">Жена охладела: что делать</a></li>
+        <li><a href="/articles/zhena-skazala-chto-ne-lyubit/">Жена сказала, что больше не любит</a></li>
+        <li><a href="/topics/krizis-v-otnosheniyah/">Как разобраться в кризисе отношений</a></li>
+      </ul>
     </section>
   </main>
   <Footer />
