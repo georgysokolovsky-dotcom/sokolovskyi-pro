@@ -30,6 +30,8 @@ export function buildPersonJsonLd() {
     name: author.name,
     url: absoluteUrl(author.url),
     jobTitle: author.role,
+    description: author.bio,
+    sameAs: author.profiles.map((profile) => profile.url),
   };
 }
 
@@ -57,7 +59,7 @@ export function buildArticleJsonLd(article, topic) {
     headline: data.title,
     description: data.description,
     image: articleSocialImage(article),
-    author: { '@id': author.personId },
+    author: { '@type': 'Person', '@id': author.personId, name: author.name, url: absoluteUrl(author.url) },
     dateModified: data.dateModified.toISOString(),
     articleSection: topic?.label,
     inLanguage: 'ru-RU',
