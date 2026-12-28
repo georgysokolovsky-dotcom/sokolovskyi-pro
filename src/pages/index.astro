@@ -23,6 +23,7 @@ const topicLinks = topicList.slice(0, 3);
 const meta = pageMeta.home;
 ---
 <BaseLayout title={meta.title} description={meta.description} canonical={absoluteUrl('/')} jsonLd={[buildWebsiteJsonLd(), buildPersonJsonLd()]}>
+  <Fragment slot="head"><meta name="msvalidate.01" content="E84A8C19283C8BC7F43FAC07795157C6" /></Fragment>
   <Header />
   <main>
     <section class="hero hero--home">
